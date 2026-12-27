@@ -1,7 +1,86 @@
-# thatdotdev/leetcode-problems
+# LeetCode Solutions
 
-Sharing the most comprehensive LeetCode solutions, fully supporting Python, Java, C++, JavaScript, C#, Go, Ruby. Some support Rust, Kotlin, Swift.
-For a better web experience, please visit: [https://that.dev](https://that.dev)
+[![Stars](https://img.shields.io/github/stars/thatdotdev/leetcode-problems?style=flat-square&logo=github)](https://github.com/thatdotdev/leetcode-problems/stargazers)
+[![Last Commit](https://img.shields.io/github/last-commit/thatdotdev/leetcode-problems?style=flat-square)](https://github.com/thatdotdev/leetcode-problems/commits/main)
+[![Problems](https://img.shields.io/badge/problems-114-blue?style=flat-square)](https://that.dev)
+[![Languages](https://img.shields.io/badge/languages-11-green?style=flat-square)](#languages)
+[![Website](https://img.shields.io/badge/website-that.dev-0ea5e9?style=flat-square)](https://that.dev)
+
+**114 LeetCode problems, solved by the developers who won the featured spot on [that.dev](https://that.dev).**
+
+Nothing here is a random dump of accepted code. On that.dev, developers compete for one featured slot per problem and language: anyone can challenge the current solution, and a stronger one — clearer intuition, better complexity, cleaner code — takes its place. This repo is the result of those battles: the solutions that are still standing, in **11 languages** (Python, Java, C++, JavaScript, C#, Go, Ruby, Rust, Kotlin, Swift and C).
+
+Every solution includes the **intuition** behind it, a **step-by-step walkthrough**, **time & space complexity**, and runnable code — so you learn the pattern instead of memorizing an answer.
+
+👉 **Read them on [that.dev](https://that.dev)** — with syntax highlighting, hints, diagrams, and the developer behind each solution.
+
+## Written by developers, not by us
+
+that.dev is built around its authors. Our job is to make your best algorithm work travel further:
+
+- **Your name on the solution** — your avatar, bio and portfolio link sit on the problem page you won
+- **A permanent dofollow backlink** to your site or GitHub from every solution you hold
+- **Published here too** — featured solutions are synced into this repo
+- **A developer page of your own** — claim `that.dev/yourname` with [that.dev Bio](https://that.dev/bio), a link-in-bio page for your links, skills and open-source work
+
+**Want to be one of them?** [Sign up on that.dev](https://that.dev/login), pick a problem with an open language slot — or one where you can beat the current solution — and publish yours.
+
+## Languages
+
+| Language | Coverage |
+| --- | --- |
+| Python | Full |
+| Java | Full |
+| C++ | Full |
+| JavaScript | Full |
+| C# | Full |
+| Go | Full |
+| Ruby | Full |
+| Rust | Partial |
+| Kotlin | Partial |
+| Swift | Partial |
+| C | Partial |
+
+## What's inside
+
+- **Intuition first** — why the approach works, not just the code
+- **Step-by-step breakdown** — trace the algorithm with the sample input
+- **Complexity analysis** — time and space for every approach
+- **Multiple approaches** — brute force → optimal, where it matters
+- **Battle-tested** — each solution earned its featured spot on that.dev and can be replaced by a better one
+- **Topic index** — every problem grouped by algorithm pattern below
+
+## Repository layout
+
+```
+├── 1-1000/          # problems 1–1000
+├── 1001-2000/       # problems 1001–2000
+├── 2001-3000/       # problems 2001–3000
+├── 3001-4000/       # problems 3001–4000
+├── 4001-5000/       # problems 4001–5000
+├── images/          # diagrams and illustrations
+└── zh/              # Chinese solutions (archived, no longer updated)
+```
+
+Each file is named `{id}-{slug}.md`, e.g. `1-1000/1-two-sum.md`.
+
+## Contributing
+
+Solutions are published on that.dev and synced here, so the way to contribute is to compete:
+
+1. [Sign up on that.dev](https://that.dev/login)
+2. Pick a problem — take an open language slot, or submit a stronger solution than the featured one
+3. Once yours is featured, it lands in this repo with the next sync
+
+Found a typo or a broken link? A pull request is welcome for those.
+
+## Disclaimer
+
+Problem statements and examples belong to [LeetCode](https://leetcode.com). Solutions and explanations here are community-written for learning purposes.
+
+---
+
+## Topic index
 
 ## Array
 
@@ -339,3 +418,14 @@ For a better web experience, please visit: [https://that.dev](https://that.dev)
 
 - [345](https://github.com/thatdotdev/leetcode-problems/blob/main/1-1000/345-reverse-vowels-of-a-string.md)
 
+---
+
+## More from that.dev
+
+- [LeetCode Solutions](https://that.dev) — the live version of this repo, with the developers behind each solution
+- [that.dev Bio](https://that.dev/bio) — a link-in-bio page for developers: your links, skills and open-source work at `that.dev/yourname`
+- [Products](https://that.dev/products) — a directory of side projects launched by developers; list yours
+- [Developer Tools](https://that.dev/tools) — free, privacy-first utilities that run entirely in your browser: JSON formatter, Base64, UUID, JWT, Cron, Hash, Regex, Diff and more
+- [@thatdotdev on X](https://x.com/thatdotdev)
+
+If this repo helps you, please consider giving it a ⭐ — it helps others find it.
