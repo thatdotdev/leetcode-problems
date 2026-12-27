@@ -10,7 +10,7 @@ Given the `root` of a binary tree, invert the tree, and return *its root*.
 
 ### [Example 1]
 
-![](../../images/examples/226_1.jpg)
+![](../images/examples/226_1.jpg)
 
 **Input**: `root = [4,2,7,1,3,6,9]`
 
@@ -18,7 +18,7 @@ Given the `root` of a binary tree, invert the tree, and return *its root*.
 
 ### [Example 2]
 
-![](../../images/examples/226_2.jpg)
+![](../images/examples/226_2.jpg)
 
 **Input**: `root = [2,1,3]`
 

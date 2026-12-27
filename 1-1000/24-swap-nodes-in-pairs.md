@@ -10,7 +10,7 @@ Given a linked list, swap every two adjacent nodes and return its head. You must
 
 ### [Example 1]
 
-![](../../images/examples/24_1.jpg)
+![](../images/examples/24_1.jpg)
 
 **Input**: `head = [1,2,3,4]`
 

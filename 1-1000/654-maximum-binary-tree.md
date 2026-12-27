@@ -16,7 +16,7 @@ Return *the **maximum binary tree** built from* `nums`.
 
 ### [Example 1]
 
-![](../../images/examples/654_1.jpg)
+![](../images/examples/654_1.jpg)
 
 **Input**: `nums = [3,2,1,6,0,5]`
 
@@ -38,7 +38,7 @@ Return *the **maximum binary tree** built from* `nums`.
 
 ### [Example 2]
 
-![](../../images/examples/654_2.jpg)
+![](../images/examples/654_2.jpg)
 
 **Input**: `nums = [3,2,1]`
 

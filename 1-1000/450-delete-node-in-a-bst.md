@@ -17,7 +17,7 @@ Basically, the deletion can be divided into two stages:
 
 ### [Example 1]
 
-![](../../images/examples/450_1.jpg)
+![](../images/examples/450_1.jpg)
 
 **Input**: `root = [5,3,6,2,4,null,7], key = 3`
 

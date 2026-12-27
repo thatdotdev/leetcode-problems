@@ -12,7 +12,7 @@ Answers within `10^-5` of the actual value will be accepted as correct.
 
 ### [Example 1]
 
-![](../../images/examples/1344_1.png)
+![](../images/examples/1344_1.png)
 
 **Input**: `hour = 12, minutes = 30`
 
@@ -20,7 +20,7 @@ Answers within `10^-5` of the actual value will be accepted as correct.
 
 ### [Example 2]
 
-![](../../images/examples/1344_2.png)
+![](../images/examples/1344_2.png)
 
 **Input**: `hour = 3, minutes = 30`
 
@@ -28,7 +28,7 @@ Answers within `10^-5` of the actual value will be accepted as correct.
 
 ### [Example 3]
 
-![](../../images/examples/1344_3.png)
+![](../images/examples/1344_3.png)
 
 **Input**: `hour = 3, minutes = 15`
 

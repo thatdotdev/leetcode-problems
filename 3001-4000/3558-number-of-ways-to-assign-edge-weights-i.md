@@ -20,7 +20,7 @@ Since the answer may be large, return it **modulo** `10^9 + 7`.
 
 ### [Example 1]
 
-![](../../images/examples/3558_1.png)
+![](../images/examples/3558_1.png)
 
 **Input**: `edges = [[1,2]]`
 
@@ -36,7 +36,7 @@ Since the answer may be large, return it **modulo** `10^9 + 7`.
 
 ### [Example 2]
 
-![](../../images/examples/3558_2.png)
+![](../images/examples/3558_2.png)
 
 **Input**: `edges = [[1,2],[1,3],[3,4],[3,5]]`
 

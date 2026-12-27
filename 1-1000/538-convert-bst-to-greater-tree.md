@@ -18,7 +18,7 @@ As a reminder, a *binary search tree* is a tree that satisfies these constraints
 
 ### [Example 1]
 
-![](../../images/examples/538_1.png)
+![](../images/examples/538_1.png)
 
 **Input**: `root = [4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]`
 

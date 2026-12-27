@@ -10,7 +10,7 @@ Given two integer arrays `inorder` and `postorder` where `inorder` is the inorde
 
 ### [Example 1]
 
-![](../../images/examples/106_1.jpg)
+![](../images/examples/106_1.jpg)
 
 **Input**: `inorder = [9,3,15,20,7], postorder = [9,15,7,20,3]`
 

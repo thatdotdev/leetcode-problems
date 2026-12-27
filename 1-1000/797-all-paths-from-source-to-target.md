@@ -12,7 +12,7 @@ The graph is given as follows: `graph[i]` is a list of all nodes you can visit f
 
 ### [Example 1]
 
-![](../../images/examples/797_1.jpg)
+![](../images/examples/797_1.jpg)
 
 **Input**: `graph = [[1,2],[3],[3],[]]`
 
@@ -25,7 +25,7 @@ The graph is given as follows: `graph[i]` is a list of all nodes you can visit f
 
 ### [Example 2]
 
-![](../../images/examples/797_2.jpg)
+![](../images/examples/797_2.jpg)
 
 **Input**: `graph = [[4,3,1],[3,2,4],[3],[4],[]]`
 

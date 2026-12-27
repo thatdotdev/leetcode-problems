@@ -12,7 +12,7 @@ A **leaf** is a node with no children. A **left leaf** is a leaf that is the lef
 
 ### [Example 1]
 
-![](../../images/examples/404_1.jpg)
+![](../images/examples/404_1.jpg)
 
 **Input**: `root = [3,9,20,null,null,15,7]`
 

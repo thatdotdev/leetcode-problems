@@ -17,7 +17,7 @@ Return any solution if there is more than one solution and return an **empty lis
 
 ### [Example 1]
 
-![](../../images/examples/1203_1.png)
+![](../images/examples/1203_1.png)
 
 **Input**: `n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]`
 

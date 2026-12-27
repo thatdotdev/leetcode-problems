@@ -12,7 +12,7 @@ Return *the root of the trimmed binary search tree*. Note that the root may chan
 
 ### [Example 1]
 
-![](../../images/examples/669_1.jpg)
+![](../images/examples/669_1.jpg)
 
 **Input**: `root = [1,0,2], low = 1, high = 2`
 
@@ -20,7 +20,7 @@ Return *the root of the trimmed binary search tree*. Note that the root may chan
 
 ### [Example 2]
 
-![](../../images/examples/669_2.jpg)
+![](../images/examples/669_2.jpg)
 
 **Input**: `root = [3,0,4,null,2,null,null,1], low = 1, high = 3`
 

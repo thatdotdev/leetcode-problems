@@ -12,7 +12,7 @@ A `height-balanced binary tree` is a binary tree in which the depth of the two s
 
 ### [Example 1]
 
-![](../../images/examples/110_1.jpg)
+![](../images/examples/110_1.jpg)
 
 **Input**: `root = [3,9,20,null,null,15,7]`
 
@@ -20,7 +20,7 @@ A `height-balanced binary tree` is a binary tree in which the depth of the two s
 
 ### [Example 2]
 
-![](../../images/examples/110_2.jpg)
+![](../images/examples/110_2.jpg)
 
 **Input**: `root = [1,2,2,3,3,null,null,4,4]`
 

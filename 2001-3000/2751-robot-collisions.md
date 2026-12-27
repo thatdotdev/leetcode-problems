@@ -22,7 +22,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 1]
 
-![](../../images/examples/2751_1.png)
+![](../images/examples/2751_1.png)
 
 **Input**: `positions = [5,4,3,2,1], healths = [2,17,9,15,10], directions = "RRRRR"`
 
@@ -35,7 +35,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 2]
 
-![](../../images/examples/2751_2.png)
+![](../images/examples/2751_2.png)
 
 **Input**: `positions = [3,5,2,6], healths = [10,10,15,12], directions = "RLRL"`
 
@@ -48,7 +48,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 3]
 
-![](../../images/examples/2751_3.png)
+![](../images/examples/2751_3.png)
 
 **Input**: `positions = [1,2,5,6], healths = [10,10,11,11], directions = "RLRL"`
 

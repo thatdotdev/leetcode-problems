@@ -12,7 +12,7 @@ Given the `root` of a binary tree, return *the inorder traversal of its nodes' v
 
 ### [Example 1]
 
-![](../../images/examples/94_1.png)
+![](../images/examples/94_1.png)
 
 **Input**: `root = [1,null,2,3]`
 
@@ -20,7 +20,7 @@ Given the `root` of a binary tree, return *the inorder traversal of its nodes' v
 
 ### [Example 2]
 
-![](../../images/examples/94_2.png)
+![](../images/examples/94_2.png)
 
 **Input**: `root = [1,2,3,4,5,null,8,null,null,6,7,9]`
 

@@ -10,7 +10,7 @@ Given the `head` of a linked list, remove the *n<sup>th</sup>* node from the end
 
 ### [Example 1]
 
-![](../../images/examples/19_1.jpg)
+![](../images/examples/19_1.jpg)
 
 **Input**: `head = [1,2,3,4,5], n = 2`
 

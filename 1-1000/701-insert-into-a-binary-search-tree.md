@@ -12,7 +12,7 @@ You are given the `root` node of a binary search tree (BST) and a `value` to ins
 
 ### [Example 1]
 
-![](../../images/examples/701_1.jpg)
+![](../images/examples/701_1.jpg)
 
 **Input**: `root = [4,2,7,1,3], val = 5`
 

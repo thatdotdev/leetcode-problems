@@ -26,7 +26,7 @@ A **substring** is a contiguous sequence of characters in a string.
 
 ### [Example 1]
 
-![](../../images/examples/833_1.png)
+![](../images/examples/833_1.png)
 
 **Input**: `s = "abcd", indices = [0,2], sources = ["a","cd"], targets = ["eee","ffff"]`
 
@@ -40,7 +40,7 @@ A **substring** is a contiguous sequence of characters in a string.
 
 ### [Example 2]
 
-![](../../images/examples/833_2.png)
+![](../images/examples/833_2.png)
 
 **Input**: `s = "abcd", indices = [0, 2], sources = ["ab","ec"], targets = ["eee","ffff"]`
 

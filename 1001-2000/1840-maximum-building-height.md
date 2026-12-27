@@ -22,7 +22,7 @@ Return *the **maximum possible height** of the **tallest** building*.
 
 ### [Example 1]
 
-![](../../images/examples/1840_1.png)
+![](../images/examples/1840_1.png)
 
 **Input**: `n = 5, restrictions = [[2,1],[4,1]]`
 
@@ -36,7 +36,7 @@ We can build the buildings with heights [0,1,2,1,2], and the tallest building ha
 
 ### [Example 2]
 
-![](../../images/examples/1840_2.png)
+![](../images/examples/1840_2.png)
 
 **Input**: `n = 6, restrictions = []`
 
@@ -50,7 +50,7 @@ We can build the buildings with heights [0,1,2,3,4,5], and the tallest building 
 
 ### [Example 3]
 
-![](../../images/examples/1840_3.png)
+![](../images/examples/1840_3.png)
 
 **Input**: `n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]`
 

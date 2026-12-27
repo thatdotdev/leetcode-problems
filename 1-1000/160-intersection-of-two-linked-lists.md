@@ -18,7 +18,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 1]
 
-![](../../images/examples/160_1.png)
+![](../images/examples/160_1.png)
 
 **Input**: `listA = [4,1,8,4,5], listB = [5,6,1,8,4,5]`
 
@@ -26,7 +26,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 2]
 
-![](../../images/examples/160_2.png)
+![](../images/examples/160_2.png)
 
 **Input**: `intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4]`
 
@@ -34,7 +34,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 3]
 
-![](../../images/examples/160_3.png)
+![](../images/examples/160_3.png)
 
 **Input**: `listA = [2,6,4], listB = [1,5]`
 

@@ -12,7 +12,7 @@ Given the `root` of a binary tree, *check whether it is a mirror of itself* (i.e
 
 ### [Example 1]
 
-![](../../images/examples/101_1.jpg)
+![](../images/examples/101_1.jpg)
 
 **Input**: `root = [1,2,2,3,4,4,3]`
 
@@ -20,7 +20,7 @@ Given the `root` of a binary tree, *check whether it is a mirror of itself* (i.e
 
 ### [Example 2]
 
-![](../../images/examples/101_2.jpg)
+![](../images/examples/101_2.jpg)
 
 **Input**: `root = [1,2,2,null,3,null,3]`
 

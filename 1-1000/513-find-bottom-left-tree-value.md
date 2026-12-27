@@ -12,7 +12,7 @@ Return the **leftmost** value in the **last** row of the tree.
 
 ### [Example 1]
 
-![](../../images/examples/513_1.jpg)
+![](../images/examples/513_1.jpg)
 
 **Input**: `root = [2,1,3]`
 
@@ -25,7 +25,7 @@ Return the **leftmost** value in the **last** row of the tree.
 
 ### [Example 2]
 
-![](../../images/examples/513_2.jpg)
+![](../images/examples/513_2.jpg)
 
 **Input**: `root = [1,2,3,4,null,5,6,null,null,7]`
 

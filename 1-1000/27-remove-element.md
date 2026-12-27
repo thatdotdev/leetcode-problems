@@ -57,7 +57,7 @@ It does not matter what you leave beyond the returned k (hence they are undersco
   <summary>Hint 2</summary>
   We can move all the occurrences of this element to the end of the array. Use two pointers!
 
-  ![](../../images/hints/27_2.png)
+  ![](../images/hints/27_2.png)
 </details>
 
 <details>

@@ -10,7 +10,7 @@ Given the `head` of a linked list and an integer `val`, remove all the nodes of 
 
 ### [Example 1]
 
-![](../../images/examples/203_1.jpg)
+![](../images/examples/203_1.jpg)
 
 **Input**: `head = [1,2,6,3,4,5,6], val = 6`
 

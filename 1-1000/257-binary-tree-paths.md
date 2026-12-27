@@ -14,7 +14,7 @@ A **leaf** is a node with no children.
 
 ### [Example 1]
 
-![](../../images/examples/257_1.jpg)
+![](../images/examples/257_1.jpg)
 
 **Input**: `root = [1,2,3,null,5]`
 

@@ -10,7 +10,7 @@ Given the `root` of a binary tree, return *the level order traversal of its node
 
 ### [Example 1]
 
-![](../../images/examples/102_1.jpg)
+![](../images/examples/102_1.jpg)
 
 **Input**: `root = [3,9,20,null,null,15,7]`
 

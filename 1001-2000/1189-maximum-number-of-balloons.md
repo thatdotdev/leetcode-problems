@@ -12,7 +12,7 @@ You can use each character in `text` **at most once**. Return the maximum number
 
 ### [Example 1]
 
-![](../../images/examples/1189_1.jpg)
+![](../images/examples/1189_1.jpg)
 
 **Input**: `text = "nlaebolko"`
 
@@ -20,7 +20,7 @@ You can use each character in `text` **at most once**. Return the maximum number
 
 ### [Example 2]
 
-![](../../images/examples/1189_2.jpg)
+![](../images/examples/1189_2.jpg)
 
 **Input**: `text = "loonbalxballpoon"`
 

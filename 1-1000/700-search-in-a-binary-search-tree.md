@@ -12,7 +12,7 @@ Find the node in the BST that the node's value equals `val` and return the subtr
 
 ### [Example 1]
 
-![](../../images/examples/700_1.jpg)
+![](../images/examples/700_1.jpg)
 
 **Input**: `root = [4,2,7,1,3], val = 2`
 
@@ -20,7 +20,7 @@ Find the node in the BST that the node's value equals `val` and return the subtr
 
 ### [Example 2]
 
-![](../../images/examples/700_2.jpg)
+![](../images/examples/700_2.jpg)
 
 **Input**: `root = [4,2,7,1,3], val = 5`
 

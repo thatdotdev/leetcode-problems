@@ -12,7 +12,7 @@ According to the [definition of LCA on Wikipedia](https://en.wikipedia.org/wiki/
 
 ### [Example 1]
 
-![](../../images/examples/235_1.png)
+![](../images/examples/235_1.png)
 
 **Input**: `root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8`
 
@@ -22,7 +22,7 @@ According to the [definition of LCA on Wikipedia](https://en.wikipedia.org/wiki/
 
 ### [Example 2]
 
-![](../../images/examples/235_2.png)
+![](../images/examples/235_2.png)
 
 **Input**: `root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 4`
 

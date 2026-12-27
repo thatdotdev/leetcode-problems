@@ -16,7 +16,7 @@ A **valid BST** is defined as follows:
 
 ### [Example 1]
 
-![](../../images/examples/98_1.jpg)
+![](../images/examples/98_1.jpg)
 
 **Input**: `root = [2,1,3]`
 
@@ -24,7 +24,7 @@ A **valid BST** is defined as follows:
 
 ### [Example 2]
 
-![](../../images/examples/98_2.jpg)
+![](../images/examples/98_2.jpg)
 
 **Input**: `root = [5,1,4,null,null,3,6]`
 

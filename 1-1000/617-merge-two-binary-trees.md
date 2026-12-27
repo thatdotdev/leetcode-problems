@@ -16,7 +16,7 @@ Return *the merged tree*.
 
 ### [Example 1]
 
-![](../../images/examples/617_1.jpg)
+![](../images/examples/617_1.jpg)
 
 **Input**: `root1 = [1,3,2,5], root2 = [2,1,3,null,4,null,7]`
 

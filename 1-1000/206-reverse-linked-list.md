@@ -10,7 +10,7 @@ Given the `head` of a singly linked list, reverse the list, and return _the reve
 
 ### [Example 1]
 
-![](../../images/examples/206_1.jpg)
+![](../images/examples/206_1.jpg)
 
 **Input**: `head = [1,2,3,4,5]`
 
@@ -18,7 +18,7 @@ Given the `head` of a singly linked list, reverse the list, and return _the reve
 
 ### [Example 2]
 
-![](../../images/examples/206_2.jpg)
+![](../images/examples/206_2.jpg)
 
 **Input**: `[1,2]`
 

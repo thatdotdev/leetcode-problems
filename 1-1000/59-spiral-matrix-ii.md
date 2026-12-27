@@ -10,7 +10,7 @@ Given a positive integer `n`, generate an `n x n` matrix filled with elements fr
 
 ### [Example 1]
 
-![](../../images/examples/59_1.jpg)
+![](../images/examples/59_1.jpg)
 
 **Input**: `n = 3`
 

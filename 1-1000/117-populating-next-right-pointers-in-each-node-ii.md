@@ -23,7 +23,7 @@ Initially, all next pointers are set to `NULL`.
 
 ### [Example 1]
 
-![](../../images/examples/117_1.png)
+![](../images/examples/117_1.png)
 
 **Input**: `root = [1,2,3,4,5,null,7]`
 

@@ -28,7 +28,7 @@ Initially, all next pointers are set to `NULL`.
 
 ### [Example 1]
 
-![](../../images/examples/116_1.png)
+![](../images/examples/116_1.png)
 
 **Input**: `root = [1,2,3,4,5,6,7]`
 
@@ -47,7 +47,7 @@ Initially, all next pointers are set to `NULL`.
 
 ### [Example 3]
 
-![](../../images/examples/116_3.png)
+![](../images/examples/116_3.png)
 
 **Input**: `root = [1,2,3,4,5,6,7]`
 
