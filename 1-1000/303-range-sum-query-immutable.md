@@ -1,8 +1,6 @@
 # 303. Range Sum Query - Immutable - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [303. Range Sum Query - Immutable - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/303-range-sum-query-immutable) for a better experience!
+Visit original link: [303. Range Sum Query - Immutable - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/303-range-sum-query-immutable) for a better experience!
 
 LeetCode link: [303. Range Sum Query - Immutable](https://leetcode.com/problems/range-sum-query-immutable), difficulty: **Easy**.
 
@@ -39,6 +37,33 @@ numArray.sumRange(0, 5); // return (-2) + 0 + 3 + (-5) + 2 + (-1) = -3</p>
 - At most `10^4` calls will be made to `sumRange`.
 
 ## Intuition 1
+
+Directly returning the sum of the values ​​in the array range can pass the test, but it will fail if the test case is stricter.
+So we still need to learn a more efficient solution: `Prefix Sum` solution.
+
+## Complexity
+
+- Time complexity: `O(M * N)`.
+- Space complexity: `O(M * N)`.
+
+## Python
+
+```python
+class NumArray:
+    def __init__(self, nums: List[int]):
+        self.nums = nums
+
+    def sumRange(self, left: int, right: int) -> int:
+        return sum(self.nums[left:right + 1])
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 - Use a new array `prefix_sums` to save the sum of the previous elements.
 - The first element of `prefix_sums` is `0` because the prefix sum **does not include the current element**.
@@ -207,49 +232,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-Directly returning the sum of the values ​​in the array range can pass the test, but it will fail if the test case is stricter.
-So we still need to learn a more efficient solution: `Prefix Sum` solution.
-
-## Complexity
-
-- Time complexity: `O(M * N)`.
-- Space complexity: `O(M * N)`.
-
-## Python
-
-```python
-class NumArray:
-    def __init__(self, nums: List[int]):
-        self.nums = nums
-
-    def sumRange(self, left: int, right: int) -> int:
-        return sum(self.nums[left:right + 1])
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [303. Range Sum Query - Immutable - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/303-range-sum-query-immutable) for a better experience!
+Visit original link: [303. Range Sum Query - Immutable - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/303-range-sum-query-immutable) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

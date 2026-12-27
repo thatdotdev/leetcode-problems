@@ -1,8 +1,6 @@
 # 225. Implement Stack using Queues - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [225. Implement Stack using Queues - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/225-implement-stack-using-queues) for a better experience!
+Visit original link: [225. Implement Stack using Queues - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/225-implement-stack-using-queues) for a better experience!
 
 LeetCode link: [225. Implement Stack using Queues](https://leetcode.com/problems/implement-stack-using-queues), difficulty: **Easy**.
 
@@ -47,6 +45,336 @@ myStack.empty(); // return False</p>
 **Follow-up**: Can you implement the stack using only one queue?
 
 ## Intuition 1
+
+- You can use only one queue to make it. The only change is in the `push` method. Just find a way to insert `x` to the front of the queue without using another `queue_temp`.
+- When implementing the `push` method, first `queue.push(x)`, so that `x` is inserted at the tail (back) of the queue, but we need to put `x` at the head (front) of the queue.
+- Execute `queue.length - 1` times `queue.push(queue.pop())` to move all the data before `x` to the back of `x`.
+
+## Complexity
+
+- Time complexity: `push O(n), pop O(1), top O(1), empty O(1)`.
+- Space complexity: `O(n)`.
+
+## JavaScript
+
+```javascript
+var MyStack = function () {
+  this.queue = []
+};
+
+MyStack.prototype.push = function (x) {
+  this.queue.push(x)
+
+  _.times(
+    this.queue.length - 1,
+    () => this.queue.push(this.queue.shift())
+  )
+};
+
+MyStack.prototype.pop = function () {
+  return this.queue.shift()
+};
+
+MyStack.prototype.top = function () {
+  return this.queue[0]
+};
+
+MyStack.prototype.empty = function () {
+  return this.queue.length === 0
+};
+```
+
+## Python
+
+```python
+from collections import deque
+
+
+class MyStack:
+    def __init__(self):
+        self.queue = deque()
+
+    def push(self, x: int) -> None:
+        self.queue.append(x)
+        
+        # Rotate the queue to put the new element at the front
+        # This is done by moving all existing elements to the back
+        for _ in range(len(self.queue) - 1):
+            self.queue.append(
+                self.queue.popleft()
+            )
+
+    def pop(self) -> int:
+        return self.queue.popleft()
+
+    def top(self) -> int:
+        return self.queue[0]
+
+    def empty(self) -> bool:
+        return not self.queue
+```
+
+## C++
+
+```cpp
+class MyStack {
+private:
+    queue<int> q_;
+
+public:
+    MyStack() {}
+    
+    void push(int x) {
+        q_.push(x);
+        
+        // Rotate the queue to put the new element at the front
+        // This is done by moving all existing elements to the back
+        for (int i = 0; i < q_.size() - 1; i++) {
+            q_.push(q_.front());  // Add front element to back
+            q_.pop();            // Remove from front
+        }
+    }
+    
+    int pop() {
+        int top = q_.front();
+        q_.pop();
+        return top;
+    }
+    
+    int top() {
+        return q_.front();
+    }
+    
+    bool empty() {
+        return q_.empty();
+    }
+};
+```
+
+## Go
+
+```go
+type MyStack struct {
+    queue []int
+}
+
+func Constructor() MyStack {
+    return MyStack{
+        queue: make([]int, 0),
+    }
+}
+
+func (this *MyStack) Push(x int) {
+    // Add the new element to the queue
+    this.queue = append(this.queue, x)
+    
+    // Rotate the queue to put the new element at the front
+    // This is done by moving all existing elements to the back
+    for i := 0; i < len(this.queue) - 1; i++ {
+        // Move first element to the back
+        this.queue = append(this.queue, this.queue[0])
+        this.queue = this.queue[1:]
+    }
+}
+
+func (this *MyStack) Pop() int {
+    // Remove and return the first element (stack's top)
+    top := this.queue[0]
+    this.queue = this.queue[1:]
+    return top
+}
+
+func (this *MyStack) Top() int {
+    return this.queue[0]
+}
+
+func (this *MyStack) Empty() bool {
+    return len(this.queue) == 0
+}
+```
+
+## Ruby
+
+```ruby
+class MyStack
+  def initialize
+    @queue = []
+  end
+
+  def push(x)
+    @queue.push(x)
+    
+    # Rotate the queue to put the new element at the front
+    # This is done by moving all existing elements to the back
+    (@queue.length - 1).times do
+      @queue.push(@queue.shift)  # Move first element to the back
+    end
+  end
+
+  def pop
+    @queue.shift
+  end
+
+  def top
+    @queue.first
+  end
+
+  def empty
+    @queue.empty?
+  end
+end
+```
+
+## Java
+
+```java
+import java.util.LinkedList;
+import java.util.Queue;
+
+class MyStack {
+    private Queue<Integer> queue;
+
+    public MyStack() {
+        queue = new LinkedList<>();
+    }
+    
+    public void push(int x) {
+        queue.offer(x);
+        
+        // Rotate the queue to put the new element at the front
+        // This is done by moving all existing elements to the back
+        for (int i = 0; i < queue.size() - 1; i++) {
+            queue.offer(queue.poll());  // Move first element to the back
+        }
+    }
+    
+    public int pop() {
+        return queue.poll();
+    }
+    
+    public int top() {
+        return queue.peek();
+    }
+    
+    public boolean empty() {
+        return queue.isEmpty();
+    }
+}
+```
+
+## C#
+
+```csharp
+using System.Collections.Generic;
+
+public class MyStack
+{
+    private Queue<int> queue;
+
+    public MyStack()
+    {
+        queue = new Queue<int>();
+    }
+    
+    public void Push(int x)
+    {
+        queue.Enqueue(x);
+        
+        // Rotate the queue to put the new element at the front
+        // This is done by moving all existing elements to the back
+        for (int i = 0; i < queue.Count - 1; i++)
+        {
+            queue.Enqueue(queue.Dequeue());  // Move first element to the back
+        }
+    }
+    
+    public int Pop()
+    {
+        return queue.Dequeue();
+    }
+    
+    public int Top()
+    {
+        return queue.Peek();
+    }
+    
+    public bool Empty()
+    {
+        return queue.Count == 0;
+    }
+}
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
+
+1. Two queues are used, one for input and output, and the other for temporary storage.
+2. There are two options for using queues to simulate the functions of a stack:
+   1. Option 1: Simplify the `pop()` and `top()` operations and complicate the `push(x)` operation. When `push(x)`, you need to insert `x` into the front of the queue with effort. 
+   2. Option 2: Simplify the `push(x)` operation and complicate the `pop()` and `top()` operations. When `pop()` or `top()`, you need to find the last data with effort.
+3. This article mainly introduces `Option 2` to facilitate readers to compare the two solutions.
+
+## Complexity
+
+- Time complexity: `push O(1), pop O(n), top O(n), empty O(1)`.
+- Space complexity: `O(n)`.
+
+## Python
+
+```python
+class MyStack:
+    def __init__(self):
+        self.queue = deque()
+        self.queue_temp = deque()
+
+    def push(self, x: int) -> None:
+        self.queue.append(x)
+
+    def pop(self) -> int:
+        while len(self.queue) > 1:
+            self.queue_temp.append(
+                self.queue.popleft()
+            )
+
+        value = self.queue.popleft()
+
+        while self.queue_temp:
+            self.queue.append(
+                self.queue_temp.popleft()
+            )
+
+        return value
+
+    def top(self) -> int:
+        value = None
+
+        while self.queue:
+            value = self.queue.popleft()
+            self.queue_temp.append(value)
+
+        while self.queue_temp:
+            self.queue.append(
+                self.queue_temp.popleft()
+            )
+
+        return value
+
+    def empty(self) -> bool:
+        return not self.queue
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 3
 
 1. Two queues are used, one for input and output, and the other for temporary storage.
 2. There are two options for using queues to simulate the functions of a stack:
@@ -373,352 +701,9 @@ public class MyStack
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-1. Two queues are used, one for input and output, and the other for temporary storage.
-2. There are two options for using queues to simulate the functions of a stack:
-   1. Option 1: Simplify the `pop()` and `top()` operations and complicate the `push(x)` operation. When `push(x)`, you need to insert `x` into the front of the queue with effort. 
-   2. Option 2: Simplify the `push(x)` operation and complicate the `pop()` and `top()` operations. When `pop()` or `top()`, you need to find the last data with effort.
-3. This article mainly introduces `Option 2` to facilitate readers to compare the two solutions.
-
-## Complexity
-
-- Time complexity: `push O(1), pop O(n), top O(n), empty O(1)`.
-- Space complexity: `O(n)`.
-
-## Python
-
-```python
-class MyStack:
-    def __init__(self):
-        self.queue = deque()
-        self.queue_temp = deque()
-
-    def push(self, x: int) -> None:
-        self.queue.append(x)
-
-    def pop(self) -> int:
-        while len(self.queue) > 1:
-            self.queue_temp.append(
-                self.queue.popleft()
-            )
-
-        value = self.queue.popleft()
-
-        while self.queue_temp:
-            self.queue.append(
-                self.queue_temp.popleft()
-            )
-
-        return value
-
-    def top(self) -> int:
-        value = None
-
-        while self.queue:
-            value = self.queue.popleft()
-            self.queue_temp.append(value)
-
-        while self.queue_temp:
-            self.queue.append(
-                self.queue_temp.popleft()
-            )
-
-        return value
-
-    def empty(self) -> bool:
-        return not self.queue
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-## Intuition 3
-
-- You can use only one queue to make it. The only change is in the `push` method. Just find a way to insert `x` to the front of the queue without using another `queue_temp`.
-- When implementing the `push` method, first `queue.push(x)`, so that `x` is inserted at the tail (back) of the queue, but we need to put `x` at the head (front) of the queue.
-- Execute `queue.length - 1` times `queue.push(queue.pop())` to move all the data before `x` to the back of `x`.
-
-## Complexity
-
-- Time complexity: `push O(n), pop O(1), top O(1), empty O(1)`.
-- Space complexity: `O(n)`.
-
-## JavaScript
-
-```javascript
-var MyStack = function () {
-  this.queue = []
-};
-
-MyStack.prototype.push = function (x) {
-  this.queue.push(x)
-
-  _.times(
-    this.queue.length - 1,
-    () => this.queue.push(this.queue.shift())
-  )
-};
-
-MyStack.prototype.pop = function () {
-  return this.queue.shift()
-};
-
-MyStack.prototype.top = function () {
-  return this.queue[0]
-};
-
-MyStack.prototype.empty = function () {
-  return this.queue.length === 0
-};
-```
-
-## Python
-
-```python
-from collections import deque
-
-
-class MyStack:
-    def __init__(self):
-        self.queue = deque()
-
-    def push(self, x: int) -> None:
-        self.queue.append(x)
-        
-        # Rotate the queue to put the new element at the front
-        # This is done by moving all existing elements to the back
-        for _ in range(len(self.queue) - 1):
-            self.queue.append(
-                self.queue.popleft()
-            )
-
-    def pop(self) -> int:
-        return self.queue.popleft()
-
-    def top(self) -> int:
-        return self.queue[0]
-
-    def empty(self) -> bool:
-        return not self.queue
-```
-
-## C++
-
-```cpp
-class MyStack {
-private:
-    queue<int> q_;
-
-public:
-    MyStack() {}
-    
-    void push(int x) {
-        q_.push(x);
-        
-        // Rotate the queue to put the new element at the front
-        // This is done by moving all existing elements to the back
-        for (int i = 0; i < q_.size() - 1; i++) {
-            q_.push(q_.front());  // Add front element to back
-            q_.pop();            // Remove from front
-        }
-    }
-    
-    int pop() {
-        int top = q_.front();
-        q_.pop();
-        return top;
-    }
-    
-    int top() {
-        return q_.front();
-    }
-    
-    bool empty() {
-        return q_.empty();
-    }
-};
-```
-
-## Go
-
-```go
-type MyStack struct {
-    queue []int
-}
-
-func Constructor() MyStack {
-    return MyStack{
-        queue: make([]int, 0),
-    }
-}
-
-func (this *MyStack) Push(x int) {
-    // Add the new element to the queue
-    this.queue = append(this.queue, x)
-    
-    // Rotate the queue to put the new element at the front
-    // This is done by moving all existing elements to the back
-    for i := 0; i < len(this.queue) - 1; i++ {
-        // Move first element to the back
-        this.queue = append(this.queue, this.queue[0])
-        this.queue = this.queue[1:]
-    }
-}
-
-func (this *MyStack) Pop() int {
-    // Remove and return the first element (stack's top)
-    top := this.queue[0]
-    this.queue = this.queue[1:]
-    return top
-}
-
-func (this *MyStack) Top() int {
-    return this.queue[0]
-}
-
-func (this *MyStack) Empty() bool {
-    return len(this.queue) == 0
-}
-```
-
-## Ruby
-
-```ruby
-class MyStack
-  def initialize
-    @queue = []
-  end
-
-  def push(x)
-    @queue.push(x)
-    
-    # Rotate the queue to put the new element at the front
-    # This is done by moving all existing elements to the back
-    (@queue.length - 1).times do
-      @queue.push(@queue.shift)  # Move first element to the back
-    end
-  end
-
-  def pop
-    @queue.shift
-  end
-
-  def top
-    @queue.first
-  end
-
-  def empty
-    @queue.empty?
-  end
-end
-```
-
-## Java
-
-```java
-import java.util.LinkedList;
-import java.util.Queue;
-
-class MyStack {
-    private Queue<Integer> queue;
-
-    public MyStack() {
-        queue = new LinkedList<>();
-    }
-    
-    public void push(int x) {
-        queue.offer(x);
-        
-        // Rotate the queue to put the new element at the front
-        // This is done by moving all existing elements to the back
-        for (int i = 0; i < queue.size() - 1; i++) {
-            queue.offer(queue.poll());  // Move first element to the back
-        }
-    }
-    
-    public int pop() {
-        return queue.poll();
-    }
-    
-    public int top() {
-        return queue.peek();
-    }
-    
-    public boolean empty() {
-        return queue.isEmpty();
-    }
-}
-```
-
-## C#
-
-```csharp
-using System.Collections.Generic;
-
-public class MyStack
-{
-    private Queue<int> queue;
-
-    public MyStack()
-    {
-        queue = new Queue<int>();
-    }
-    
-    public void Push(int x)
-    {
-        queue.Enqueue(x);
-        
-        // Rotate the queue to put the new element at the front
-        // This is done by moving all existing elements to the back
-        for (int i = 0; i < queue.Count - 1; i++)
-        {
-            queue.Enqueue(queue.Dequeue());  // Move first element to the back
-        }
-    }
-    
-    public int Pop()
-    {
-        return queue.Dequeue();
-    }
-    
-    public int Top()
-    {
-        return queue.Peek();
-    }
-    
-    public bool Empty()
-    {
-        return queue.Count == 0;
-    }
-}
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [225. Implement Stack using Queues - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/225-implement-stack-using-queues) for a better experience!
+Visit original link: [225. Implement Stack using Queues - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/225-implement-stack-using-queues) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

@@ -1,8 +1,6 @@
 # 2751. Robot Collisions - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [2751. Robot Collisions - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/2751-robot-collisions) for a better experience!
+Visit original link: [2751. Robot Collisions - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/2751-robot-collisions) for a better experience!
 
 LeetCode link: [2751. Robot Collisions](https://leetcode.com/problems/robot-collisions), difficulty: **Hard**.
 
@@ -24,7 +22,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 1]
 
-![](../images/examples/2751_1.png)
+![](../../images/examples/2751_1.png)
 
 **Input**: `positions = [5,4,3,2,1], healths = [2,17,9,15,10], directions = "RRRRR"`
 
@@ -37,7 +35,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 2]
 
-![](../images/examples/2751_2.png)
+![](../../images/examples/2751_2.png)
 
 **Input**: `positions = [3,5,2,6], healths = [10,10,15,12], directions = "RLRL"`
 
@@ -50,7 +48,7 @@ Return *an array containing the health of the remaining robots (in the order the
 
 ### [Example 3]
 
-![](../images/examples/2751_3.png)
+![](../../images/examples/2751_3.png)
 
 **Input**: `positions = [1,2,5,6], healths = [10,10,11,11], directions = "RLRL"`
 
@@ -779,22 +777,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [2751. Robot Collisions - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/2751-robot-collisions) for a better experience!
+Visit original link: [2751. Robot Collisions - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/2751-robot-collisions) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

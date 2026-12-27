@@ -1,8 +1,6 @@
 # 112. Path Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [112. Path Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/112-path-sum) for a better experience!
+Visit original link: [112. Path Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/112-path-sum) for a better experience!
 
 LeetCode link: [112. Path Sum](https://leetcode.com/problems/path-sum), difficulty: **Easy**.
 
@@ -14,7 +12,7 @@ A **leaf** is a node with no children.
 
 ### [Example 1]
 
-![](../images/examples/112_1.jpg)
+![](../../images/examples/112_1.jpg)
 
 **Input**: `root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22`
 
@@ -27,7 +25,7 @@ A **leaf** is a node with no children.
 
 ### [Example 2]
 
-![](../images/examples/112_2.jpg)
+![](../../images/examples/112_2.jpg)
 
 **Input**: `root = [1,2,3], targetSum = 5`
 
@@ -59,6 +57,60 @@ There is no root-to-leaf path with sum = 5.
 - `-1000 <= targetSum <= 1000`
 
 ## Intuition 1
+
+
+
+## Complexity
+
+- Time complexity: `O(n)`.
+- Space complexity: `O(n)`.
+
+## Python
+
+```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
+        if root is None:
+            return False
+
+        self.target_sum = targetSum
+        self.result = False
+        self.traverse(root, root.val)
+        return self.result
+
+    def traverse(self, node, sum_):
+        if self.result:
+            return
+
+        if is_leaf(node) and sum_ == self.target_sum:
+            self.result = True
+            return
+
+        if node.left:
+            self.traverse(node.left, sum_ + node.left.val)
+
+        if node.right:
+            self.traverse(node.right, sum_ + node.right.val)
+
+
+def is_leaf(node):
+    return node and node.left is None and node.right is None
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 
 
@@ -117,76 +169,9 @@ def is_leaf(node):
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-
-
-## Complexity
-
-- Time complexity: `O(n)`.
-- Space complexity: `O(n)`.
-
-## Python
-
-```python
-# Definition for a binary tree node.
-# class TreeNode:
-#     def __init__(self, val=0, left=None, right=None):
-#         self.val = val
-#         self.left = left
-#         self.right = right
-
-class Solution:
-    def hasPathSum(self, root: TreeNode | None, targetSum: int) -> bool:
-        if root is None:
-            return False
-
-        self.target_sum = targetSum
-        self.result = False
-        self.traverse(root, root.val)
-        return self.result
-
-    def traverse(self, node, sum_):
-        if self.result:
-            return
-
-        if is_leaf(node) and sum_ == self.target_sum:
-            self.result = True
-            return
-
-        if node.left:
-            self.traverse(node.left, sum_ + node.left.val)
-
-        if node.right:
-            self.traverse(node.right, sum_ + node.right.val)
-
-
-def is_leaf(node):
-    return node and node.left is None and node.right is None
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [112. Path Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/112-path-sum) for a better experience!
+Visit original link: [112. Path Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/112-path-sum) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

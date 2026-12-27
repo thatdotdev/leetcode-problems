@@ -1,8 +1,6 @@
 # 53. Maximum Subarray - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [53. Maximum Subarray - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/53-maximum-subarray) for a better experience!
+Visit original link: [53. Maximum Subarray - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/53-maximum-subarray) for a better experience!
 
 LeetCode link: [53. Maximum Subarray](https://leetcode.com/problems/maximum-subarray), difficulty: **Medium**.
 
@@ -46,6 +44,151 @@ Given an integer array `nums`, find the `subarray` with the largest sum, and ret
 - `-10^4 <= nums[i] <= 10^4`
 
 ## Intuition 1
+
+- The "greedy" algorithm solution and the "dynamic programming" algorithm solution for this problem are essentially the same, both are "dynamic programming", but the "greedy" algorithm here changes from using the dp one-dimensional array and then reducing one dimension to using only two variables.
+- The "greedy" algorithm here can be called "rolling variables". Just like "rolling array (one-dimensional)" corresponds to a two-dimensional array, one dimension can be reduced by rolling.
+
+## Complexity
+
+- Time complexity: `O(N)`.
+- Space complexity: `O(1)`.
+
+## Python
+
+```python
+class Solution:
+    def maxSubArray(self, nums: List[int]) -> int:
+        result = -float('inf')
+        pre_sum = 0
+
+        for num in nums:
+            pre_sum = max(pre_sum + num, num)
+            result = max(result, pre_sum)
+        
+        return result
+```
+
+## C++
+
+```cpp
+class Solution {
+public:
+    int maxSubArray(vector<int>& nums) {
+        int result = INT_MIN;
+        int pre_sum = 0;
+
+        for (int num : nums) {
+            pre_sum = max(pre_sum + num, num);
+            result = max(result, pre_sum);
+        }
+
+        return result;
+    }
+};
+```
+
+## Ruby
+
+```ruby
+# @param {Integer[]} nums
+# @return {Integer}
+def max_sub_array(nums)
+  result = -Float::INFINITY
+  pre_sum = 0
+
+  nums.each do |num|
+    pre_sum = [pre_sum + num, num].max
+    result = [result, pre_sum].max
+  end
+
+  result
+end
+```
+
+## Go
+
+```go
+func maxSubArray(nums []int) int {
+    result := math.MinInt
+    preSum := 0
+
+    for _, num := range nums {
+        preSum = max(preSum + num, num)
+        if preSum > result {
+            result = preSum
+        }
+    }
+
+    return result
+}
+```
+
+## JavaScript
+
+```javascript
+/**
+ * @param {number[]} nums
+ * @return {number}
+ */
+var maxSubArray = function(nums) {
+    let result = -Infinity;
+    let preSum = 0;
+
+    for (const num of nums) {
+        preSum = Math.max(preSum + num, num);
+        result = Math.max(result, preSum);
+    }
+
+    return result;
+};
+```
+
+## C#
+
+```csharp
+public class Solution
+{
+    public int MaxSubArray(int[] nums)
+    {
+        int result = int.MinValue;
+        int preSum = 0;
+
+        foreach (int num in nums)
+        {
+            preSum = Math.Max(preSum + num, num);
+            result = Math.Max(result, preSum);
+        }
+
+        return result;
+    }
+}
+```
+
+## Java
+
+```java
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int result = Integer.MIN_VALUE;
+        int preSum = 0;
+
+        for (int num : nums) {
+            preSum = Math.max(preSum + num, num);
+            result = Math.max(result, preSum);
+        }
+
+        return result;
+    }
+}
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 - This problem can be solved by using `Greedy Algorithm` (please see `solution 2`), yet here we will use another way.
 - For `nums[i]`:
@@ -241,167 +384,9 @@ public:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-- The "greedy" algorithm solution and the "dynamic programming" algorithm solution for this problem are essentially the same, both are "dynamic programming", but the "greedy" algorithm here changes from using the dp one-dimensional array and then reducing one dimension to using only two variables.
-- The "greedy" algorithm here can be called "rolling variables". Just like "rolling array (one-dimensional)" corresponds to a two-dimensional array, one dimension can be reduced by rolling.
-
-## Complexity
-
-- Time complexity: `O(N)`.
-- Space complexity: `O(1)`.
-
-## Python
-
-```python
-class Solution:
-    def maxSubArray(self, nums: List[int]) -> int:
-        result = -float('inf')
-        pre_sum = 0
-
-        for num in nums:
-            pre_sum = max(pre_sum + num, num)
-            result = max(result, pre_sum)
-        
-        return result
-```
-
-## C++
-
-```cpp
-class Solution {
-public:
-    int maxSubArray(vector<int>& nums) {
-        int result = INT_MIN;
-        int pre_sum = 0;
-
-        for (int num : nums) {
-            pre_sum = max(pre_sum + num, num);
-            result = max(result, pre_sum);
-        }
-
-        return result;
-    }
-};
-```
-
-## Ruby
-
-```ruby
-# @param {Integer[]} nums
-# @return {Integer}
-def max_sub_array(nums)
-  result = -Float::INFINITY
-  pre_sum = 0
-
-  nums.each do |num|
-    pre_sum = [pre_sum + num, num].max
-    result = [result, pre_sum].max
-  end
-
-  result
-end
-```
-
-## Go
-
-```go
-func maxSubArray(nums []int) int {
-    result := math.MinInt
-    preSum := 0
-
-    for _, num := range nums {
-        preSum = max(preSum + num, num)
-        if preSum > result {
-            result = preSum
-        }
-    }
-
-    return result
-}
-```
-
-## JavaScript
-
-```javascript
-/**
- * @param {number[]} nums
- * @return {number}
- */
-var maxSubArray = function(nums) {
-    let result = -Infinity;
-    let preSum = 0;
-
-    for (const num of nums) {
-        preSum = Math.max(preSum + num, num);
-        result = Math.max(result, preSum);
-    }
-
-    return result;
-};
-```
-
-## C#
-
-```csharp
-public class Solution
-{
-    public int MaxSubArray(int[] nums)
-    {
-        int result = int.MinValue;
-        int preSum = 0;
-
-        foreach (int num in nums)
-        {
-            preSum = Math.Max(preSum + num, num);
-            result = Math.Max(result, preSum);
-        }
-
-        return result;
-    }
-}
-```
-
-## Java
-
-```java
-class Solution {
-    public int maxSubArray(int[] nums) {
-        int result = Integer.MIN_VALUE;
-        int preSum = 0;
-
-        for (int num : nums) {
-            preSum = Math.max(preSum + num, num);
-            result = Math.max(result, preSum);
-        }
-
-        return result;
-    }
-}
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [53. Maximum Subarray - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/53-maximum-subarray) for a better experience!
+Visit original link: [53. Maximum Subarray - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/53-maximum-subarray) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

@@ -1,8 +1,6 @@
 # 797. All Paths From Source to Target - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [797. All Paths From Source to Target - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/797-all-paths-from-source-to-target) for a better experience!
+Visit original link: [797. All Paths From Source to Target - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/797-all-paths-from-source-to-target) for a better experience!
 
 LeetCode link: [797. All Paths From Source to Target](https://leetcode.com/problems/all-paths-from-source-to-target), difficulty: **Medium**.
 
@@ -14,7 +12,7 @@ The graph is given as follows: `graph[i]` is a list of all nodes you can visit f
 
 ### [Example 1]
 
-![](../images/examples/797_1.jpg)
+![](../../images/examples/797_1.jpg)
 
 **Input**: `graph = [[1,2],[3],[3],[]]`
 
@@ -27,7 +25,7 @@ The graph is given as follows: `graph[i]` is a list of all nodes you can visit f
 
 ### [Example 2]
 
-![](../images/examples/797_2.jpg)
+![](../../images/examples/797_2.jpg)
 
 **Input**: `graph = [[4,3,1],[3,2,4],[3],[4],[]]`
 
@@ -64,17 +62,16 @@ In summary, DFS reveals the vertical structure of a graph through its depth-firs
 
 ## Step-by-Step Solution
 
-1. Initialize an empty list `paths` to store all valid paths found.
-2. Initialize a stack to manage the DFS traversal. Each element on the stack will store a pair (or tuple) containing the current `node` and the `path` taken to reach that node.
-3. Push the starting state onto the stack: the initial node `0` and an empty path list (e.g., `(0, [])`).
-4. While the stack is not empty:
-    - Pop the top element from the stack, retrieving the current `node` and its associated `path`.
-    - Create a `currentPath` list by appending the current `node` to the `path` popped from the stack. This represents the path leading up to and including the current node.
-    - Check if the current `node` is the target node (`n - 1`, where `n` is the total number of nodes).
-        - If it is the target node, add the `currentPath` to the `paths` list, as a complete path from source to target has been found.
-        - If it is not the target node, iterate through all `neighbor` nodes accessible from the current `node` (i.e., iterate through `graph[node]`).
-            - For each `neighbor`, push a new pair onto the stack: the `neighbor` node and the `currentPath`. This prepares the traversal to explore paths extending from the neighbor.
-5. After the loop finishes (stack is empty), return the `paths` list containing all discovered paths from node `0` to node `n - 1`.
+1. Initialize an empty list `paths` to store all valid paths found from the source to the target.
+2. Create a mutable list `path` to track the current path being explored, initially containing only the source node `0`.
+3. Implement a recursive DFS function that explores paths using backtracking:
+    - Base case: If the current node is the target node (`n-1`), make a copy of the current path and add it to the `paths` list.
+    - Recursive step: For each neighbor of the current node:
+        - Add the neighbor to the current path.
+        - Recursively call the DFS function with this neighbor.
+        - After the recursive call returns, remove the neighbor from the path (backtrack).
+4. Start the DFS from the source node `0`.
+5. Return the collected `paths` after the DFS completes.
 
 ## Complexity
 
@@ -86,57 +83,55 @@ In summary, DFS reveals the vertical structure of a graph through its depth-firs
 ```python
 class Solution:
     def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:
-        paths = []
-        stack = [(0, [])]
+        self.paths = []
+        self.graph = graph
+        self.path = [0] # Important
 
-        while stack:
-            node, path = stack.pop()
+        self.dfs(0)
 
-            if node == len(graph) - 1:
-                paths.append(path + [node])
-                continue
+        return self.paths
 
-            for target_node in graph[node]:
-                stack.append((target_node, path + [node]))
+    def dfs(self, node):
+        if node == len(self.graph) - 1:
+            self.paths.append(self.path.copy()) # Important
+            return
 
-        return paths
+        for neighbor in self.graph[node]:
+            self.path.append(neighbor) # Important
+            self.dfs(neighbor)
+            self.path.pop() # Important
+
 ```
 
 ## Java
 
 ```java
 class Solution {
+    private List<List<Integer>> paths = new ArrayList<>();
+    private List<Integer> path = new ArrayList<>(List.of(0)); // Important - start with node 0
+    private int[][] graph;
+
     public List<List<Integer>> allPathsSourceTarget(int[][] graph) {
-        List<List<Integer>> paths = new ArrayList<>();
-        // Each element in the stack is a pair: (current_node, current_path)
-        Stack<Pair<Integer, List<Integer>>> stack = new Stack<>();
-        List<Integer> initialPath = new ArrayList<>();
-        stack.push(new Pair<>(0, initialPath));
+        this.graph = graph;
 
-        int targetNode = graph.length - 1;
-
-        while (!stack.isEmpty()) {
-            var current = stack.pop();
-            int node = current.getKey();
-            var path = current.getValue();
-
-            var nextPath = new ArrayList<>(path);
-            nextPath.add(node);
-
-            if (node == targetNode) {
-                paths.add(nextPath);
-                continue;
-            }
-
-            for (int neighbor : graph[node]) {
-                stack.push(new Pair<>(neighbor, nextPath));
-            }
-        }
+        dfs(0);
 
         return paths;
     }
-}
 
+    private void dfs(int node) {
+        if (node == graph.length - 1) { // Base case
+            paths.add(new ArrayList<>(path)); // Important - make a copy
+            return;
+        }
+
+        for (int neighbor : graph[node]) { // Recursive step
+            path.add(neighbor); // Important
+            dfs(neighbor);
+            path.remove(path.size() - 1); // Important - backtrack
+        }
+    }
+}
 ```
 
 ## C++
@@ -145,36 +140,33 @@ class Solution {
 class Solution {
 public:
     vector<vector<int>> allPathsSourceTarget(vector<vector<int>>& graph) {
-        vector<vector<int>> paths;
-        // Stack stores pairs of (current_node, current_path)
-        stack<pair<int, vector<int>>> s;
-        s.push({0, {}}); // Start at node 0 with an empty path initially
+        _graph = graph;
+        _path = {0}; // Important - start with node 0
 
-        int targetNode = graph.size() - 1;
+        dfs(0);
 
-        while (!s.empty()) {
-            auto node_path = s.top();
-            s.pop();
-            int node = node_path.first;
-            vector<int> path = node_path.second;
+        return _paths;
+    }
 
-            // Add the current node to the path
-            path.push_back(node);
+private:
+    vector<vector<int>> _paths;
+    vector<vector<int>> _graph;
+    vector<int> _path;
 
-            if (node == targetNode) {
-                paths.push_back(path); // Found a path to the target
-                continue;
-            }
-
-            // Explore neighbors
-            for (int neighbor : graph[node]) {
-                s.push({neighbor, path});
-            }
+    void dfs(int node) {
+        if (node == _graph.size() - 1) { // Base case
+            _paths.push_back(_path); // Important - copy is made automatically
+            return;
         }
 
-        return paths;
+        for (int neighbor : _graph[node]) { // Recursive step
+            _path.push_back(neighbor); // Important
+            dfs(neighbor);
+            _path.pop_back(); // Important - backtrack
+        }
     }
 };
+
 ```
 
 ## JavaScript
@@ -185,67 +177,60 @@ public:
  * @return {number[][]}
  */
 var allPathsSourceTarget = function(graph) {
-    const paths = [];
-    // Stack stores arrays: [current_node, current_path]
-    const stack = [[0, []]]; // Start at node 0 with an empty path
-    const targetNode = graph.length - 1;
+  const paths = [];
+  const path = [0]; // Important - start with node 0
 
-    while (stack.length > 0) {
-        const [node, path] = stack.pop();
-
-        // Create the new path by appending the current node
-        const currentPath = [...path, node];
-
-        if (node === targetNode) {
-            paths.push(currentPath); // Found a path
-            continue;
-        }
-
-        // Explore neighbors
-        for (const neighbor of graph[node]) {
-            stack.push([neighbor, currentPath]); // Push neighbor and the path so far
-        }
+  function dfs(node) {
+    if (node === graph.length - 1) { // Base case
+      paths.push([...path]); // Important - make a copy
+      return;
     }
 
-    return paths;
-};
+    for (const neighbor of graph[node]) { // Recursive step
+      path.push(neighbor); // Important
+      dfs(neighbor);
+      path.pop(); // Important - backtrack
+    }
+  }
 
+  dfs(0);
+
+  return paths;
+};
 ```
 
 ## C#
 
 ```csharp
-public class Solution {
+public class Solution
+{
+    private IList<IList<int>> paths = new List<IList<int>>();
+    private List<int> path = new List<int> { 0 }; // Important - start with node 0
+    private int[][] graph;
+
     public IList<IList<int>> AllPathsSourceTarget(int[][] graph)
     {
-        var paths = new List<IList<int>>();
-        // Stack stores tuples: (current_node, current_path)
-        var stack = new Stack<(int node, List<int> path)>();
-        stack.Push((0, new List<int>())); // Start at node 0
+        this.graph = graph;
 
-        int targetNode = graph.Length - 1;
-
-        while (stack.Count > 0)
-        {
-            var (node, path) = stack.Pop();
-
-            var currentPath = new List<int>(path);
-            currentPath.Add(node);
-
-            if (node == targetNode)
-            {
-                paths.Add(currentPath); // Found a path
-                continue;
-            }
-
-            // Explore neighbors
-            foreach (int neighbor in graph[node])
-            {
-                stack.Push((neighbor, currentPath)); // Push neighbor and the path so far
-            }
-        }
+        Dfs(0);
 
         return paths;
+    }
+
+    private void Dfs(int node)
+    {
+        if (node == graph.Length - 1)
+        { // Base case
+            paths.Add(new List<int>(path)); // Important - make a copy
+            return;
+        }
+
+        foreach (int neighbor in graph[node])
+        { // Recursive step
+            path.Add(neighbor); // Important
+            Dfs(neighbor);
+            path.RemoveAt(path.Count - 1); // Important - backtrack
+        }
     }
 }
 ```
@@ -253,36 +238,26 @@ public class Solution {
 ## Go
 
 ```go
-type StackItem struct {
-    Node int
-    Path []int
-}
-
 func allPathsSourceTarget(graph [][]int) [][]int {
-    var paths [][]int
-    stack := []StackItem{{Node: 0, Path: []int{}}} // Start at node 0
-
-    targetNode := len(graph) - 1
-
-    for len(stack) > 0 {
-        currentItem := stack[len(stack) - 1] // Pop from stack
-        stack = stack[:len(stack) - 1]
-
-        node := currentItem.Node
-        path := currentItem.Path
-
-        newPath := append([]int(nil), path...)
-        newPath = append(newPath, node)
-
-        if node == targetNode {
-            paths = append(paths, newPath) // Found a path
-            continue
+    paths := [][]int{}
+    path := []int{0} // Important - start with node 0
+    
+    var dfs func(int)
+    dfs = func(node int) {
+        if node == len(graph) - 1 { // Base case
+            // Important - make a deep copy of the path
+            paths = append(paths, append([]int(nil), path...))
+            return
         }
-
-        for _, neighbor := range graph[node] {
-            stack = append(stack, StackItem{Node: neighbor, Path: newPath})
+        
+        for _, neighbor := range graph[node] { // Recursive step
+            path = append(path, neighbor) // Important
+            dfs(neighbor)
+            path = path[:len(path) - 1] // Important - backtrack
         }
     }
+    
+    dfs(0)
 
     return paths
 }
@@ -294,29 +269,26 @@ func allPathsSourceTarget(graph [][]int) [][]int {
 # @param {Integer[][]} graph
 # @return {Integer[][]}
 def all_paths_source_target(graph)
-  paths = []
-  # Stack stores arrays: [current_node, current_path]
-  stack = [[0, []]] # Start at node 0 with an empty path
-  target_node = graph.length - 1
+  @paths = []
+  @graph = graph
+  @path = [0] # Important - start with node 0
 
-  while !stack.empty?
-    node, path = stack.pop
+  dfs(0)
 
-    # Create the new path by appending the current node
-    current_path = path + [node]
+  @paths
+end
 
-    if node == target_node
-      paths << current_path # Found a path
-      next
-    end
-
-    # Explore neighbors
-    graph[node].each do |neighbor|
-      stack.push([neighbor, current_path])
-    end
+def dfs(node)
+  if node == @graph.length - 1 # Base case
+    @paths << @path.clone # Important - make a copy
+    return
   end
 
-  paths
+  @graph[node].each do |neighbor| # Recursive step
+    @path << neighbor # Important
+    dfs(neighbor)
+    @path.pop # Important - backtrack
+  end
 end
 ```
 
@@ -623,16 +595,17 @@ In summary, DFS reveals the vertical structure of a graph through its depth-firs
 
 ## Step-by-Step Solution
 
-1. Initialize an empty list `paths` to store all valid paths found from the source to the target.
-2. Create a mutable list `path` to track the current path being explored, initially containing only the source node `0`.
-3. Implement a recursive DFS function that explores paths using backtracking:
-    - Base case: If the current node is the target node (`n-1`), make a copy of the current path and add it to the `paths` list.
-    - Recursive step: For each neighbor of the current node:
-        - Add the neighbor to the current path.
-        - Recursively call the DFS function with this neighbor.
-        - After the recursive call returns, remove the neighbor from the path (backtrack).
-4. Start the DFS from the source node `0`.
-5. Return the collected `paths` after the DFS completes.
+1. Initialize an empty list `paths` to store all valid paths found.
+2. Initialize a stack to manage the DFS traversal. Each element on the stack will store a pair (or tuple) containing the current `node` and the `path` taken to reach that node.
+3. Push the starting state onto the stack: the initial node `0` and an empty path list (e.g., `(0, [])`).
+4. While the stack is not empty:
+    - Pop the top element from the stack, retrieving the current `node` and its associated `path`.
+    - Create a `currentPath` list by appending the current `node` to the `path` popped from the stack. This represents the path leading up to and including the current node.
+    - Check if the current `node` is the target node (`n - 1`, where `n` is the total number of nodes).
+        - If it is the target node, add the `currentPath` to the `paths` list, as a complete path from source to target has been found.
+        - If it is not the target node, iterate through all `neighbor` nodes accessible from the current `node` (i.e., iterate through `graph[node]`).
+            - For each `neighbor`, push a new pair onto the stack: the `neighbor` node and the `currentPath`. This prepares the traversal to explore paths extending from the neighbor.
+5. After the loop finishes (stack is empty), return the `paths` list containing all discovered paths from node `0` to node `n - 1`.
 
 ## Complexity
 
@@ -644,55 +617,57 @@ In summary, DFS reveals the vertical structure of a graph through its depth-firs
 ```python
 class Solution:
     def allPathsSourceTarget(self, graph: List[List[int]]) -> List[List[int]]:
-        self.paths = []
-        self.graph = graph
-        self.path = [0] # Important
+        paths = []
+        stack = [(0, [])]
 
-        self.dfs(0)
+        while stack:
+            node, path = stack.pop()
 
-        return self.paths
+            if node == len(graph) - 1:
+                paths.append(path + [node])
+                continue
 
-    def dfs(self, node):
-        if node == len(self.graph) - 1:
-            self.paths.append(self.path.copy()) # Important
-            return
+            for target_node in graph[node]:
+                stack.append((target_node, path + [node]))
 
-        for neighbor in self.graph[node]:
-            self.path.append(neighbor) # Important
-            self.dfs(neighbor)
-            self.path.pop() # Important
-
+        return paths
 ```
 
 ## Java
 
 ```java
 class Solution {
-    private List<List<Integer>> paths = new ArrayList<>();
-    private List<Integer> path = new ArrayList<>(List.of(0)); // Important - start with node 0
-    private int[][] graph;
-
     public List<List<Integer>> allPathsSourceTarget(int[][] graph) {
-        this.graph = graph;
+        List<List<Integer>> paths = new ArrayList<>();
+        // Each element in the stack is a pair: (current_node, current_path)
+        Stack<Pair<Integer, List<Integer>>> stack = new Stack<>();
+        List<Integer> initialPath = new ArrayList<>();
+        stack.push(new Pair<>(0, initialPath));
 
-        dfs(0);
+        int targetNode = graph.length - 1;
+
+        while (!stack.isEmpty()) {
+            var current = stack.pop();
+            int node = current.getKey();
+            var path = current.getValue();
+
+            var nextPath = new ArrayList<>(path);
+            nextPath.add(node);
+
+            if (node == targetNode) {
+                paths.add(nextPath);
+                continue;
+            }
+
+            for (int neighbor : graph[node]) {
+                stack.push(new Pair<>(neighbor, nextPath));
+            }
+        }
 
         return paths;
     }
-
-    private void dfs(int node) {
-        if (node == graph.length - 1) { // Base case
-            paths.add(new ArrayList<>(path)); // Important - make a copy
-            return;
-        }
-
-        for (int neighbor : graph[node]) { // Recursive step
-            path.add(neighbor); // Important
-            dfs(neighbor);
-            path.remove(path.size() - 1); // Important - backtrack
-        }
-    }
 }
+
 ```
 
 ## C++
@@ -701,33 +676,36 @@ class Solution {
 class Solution {
 public:
     vector<vector<int>> allPathsSourceTarget(vector<vector<int>>& graph) {
-        _graph = graph;
-        _path = {0}; // Important - start with node 0
+        vector<vector<int>> paths;
+        // Stack stores pairs of (current_node, current_path)
+        stack<pair<int, vector<int>>> s;
+        s.push({0, {}}); // Start at node 0 with an empty path initially
 
-        dfs(0);
+        int targetNode = graph.size() - 1;
 
-        return _paths;
-    }
+        while (!s.empty()) {
+            auto node_path = s.top();
+            s.pop();
+            int node = node_path.first;
+            vector<int> path = node_path.second;
 
-private:
-    vector<vector<int>> _paths;
-    vector<vector<int>> _graph;
-    vector<int> _path;
+            // Add the current node to the path
+            path.push_back(node);
 
-    void dfs(int node) {
-        if (node == _graph.size() - 1) { // Base case
-            _paths.push_back(_path); // Important - copy is made automatically
-            return;
+            if (node == targetNode) {
+                paths.push_back(path); // Found a path to the target
+                continue;
+            }
+
+            // Explore neighbors
+            for (int neighbor : graph[node]) {
+                s.push({neighbor, path});
+            }
         }
 
-        for (int neighbor : _graph[node]) { // Recursive step
-            _path.push_back(neighbor); // Important
-            dfs(neighbor);
-            _path.pop_back(); // Important - backtrack
-        }
+        return paths;
     }
 };
-
 ```
 
 ## JavaScript
@@ -738,60 +716,67 @@ private:
  * @return {number[][]}
  */
 var allPathsSourceTarget = function(graph) {
-  const paths = [];
-  const path = [0]; // Important - start with node 0
+    const paths = [];
+    // Stack stores arrays: [current_node, current_path]
+    const stack = [[0, []]]; // Start at node 0 with an empty path
+    const targetNode = graph.length - 1;
 
-  function dfs(node) {
-    if (node === graph.length - 1) { // Base case
-      paths.push([...path]); // Important - make a copy
-      return;
+    while (stack.length > 0) {
+        const [node, path] = stack.pop();
+
+        // Create the new path by appending the current node
+        const currentPath = [...path, node];
+
+        if (node === targetNode) {
+            paths.push(currentPath); // Found a path
+            continue;
+        }
+
+        // Explore neighbors
+        for (const neighbor of graph[node]) {
+            stack.push([neighbor, currentPath]); // Push neighbor and the path so far
+        }
     }
 
-    for (const neighbor of graph[node]) { // Recursive step
-      path.push(neighbor); // Important
-      dfs(neighbor);
-      path.pop(); // Important - backtrack
-    }
-  }
-
-  dfs(0);
-
-  return paths;
+    return paths;
 };
+
 ```
 
 ## C#
 
 ```csharp
-public class Solution
-{
-    private IList<IList<int>> paths = new List<IList<int>>();
-    private List<int> path = new List<int> { 0 }; // Important - start with node 0
-    private int[][] graph;
-
+public class Solution {
     public IList<IList<int>> AllPathsSourceTarget(int[][] graph)
     {
-        this.graph = graph;
+        var paths = new List<IList<int>>();
+        // Stack stores tuples: (current_node, current_path)
+        var stack = new Stack<(int node, List<int> path)>();
+        stack.Push((0, new List<int>())); // Start at node 0
 
-        Dfs(0);
+        int targetNode = graph.Length - 1;
+
+        while (stack.Count > 0)
+        {
+            var (node, path) = stack.Pop();
+
+            var currentPath = new List<int>(path);
+            currentPath.Add(node);
+
+            if (node == targetNode)
+            {
+                paths.Add(currentPath); // Found a path
+                continue;
+            }
+
+            // Explore neighbors
+            foreach (int neighbor in graph[node])
+            {
+                stack.Push((neighbor, currentPath)); // Push neighbor and the path so far
+            }
+        }
 
         return paths;
-    }
-
-    private void Dfs(int node)
-    {
-        if (node == graph.Length - 1)
-        { // Base case
-            paths.Add(new List<int>(path)); // Important - make a copy
-            return;
-        }
-
-        foreach (int neighbor in graph[node])
-        { // Recursive step
-            path.Add(neighbor); // Important
-            Dfs(neighbor);
-            path.RemoveAt(path.Count - 1); // Important - backtrack
-        }
     }
 }
 ```
@@ -799,26 +784,36 @@ public class Solution
 ## Go
 
 ```go
+type StackItem struct {
+    Node int
+    Path []int
+}
+
 func allPathsSourceTarget(graph [][]int) [][]int {
-    paths := [][]int{}
-    path := []int{0} // Important - start with node 0
-    
-    var dfs func(int)
-    dfs = func(node int) {
-        if node == len(graph) - 1 { // Base case
-            // Important - make a deep copy of the path
-            paths = append(paths, append([]int(nil), path...))
-            return
+    var paths [][]int
+    stack := []StackItem{{Node: 0, Path: []int{}}} // Start at node 0
+
+    targetNode := len(graph) - 1
+
+    for len(stack) > 0 {
+        currentItem := stack[len(stack) - 1] // Pop from stack
+        stack = stack[:len(stack) - 1]
+
+        node := currentItem.Node
+        path := currentItem.Path
+
+        newPath := append([]int(nil), path...)
+        newPath = append(newPath, node)
+
+        if node == targetNode {
+            paths = append(paths, newPath) // Found a path
+            continue
         }
-        
-        for _, neighbor := range graph[node] { // Recursive step
-            path = append(path, neighbor) // Important
-            dfs(neighbor)
-            path = path[:len(path) - 1] // Important - backtrack
+
+        for _, neighbor := range graph[node] {
+            stack = append(stack, StackItem{Node: neighbor, Path: newPath})
         }
     }
-    
-    dfs(0)
 
     return paths
 }
@@ -830,26 +825,29 @@ func allPathsSourceTarget(graph [][]int) [][]int {
 # @param {Integer[][]} graph
 # @return {Integer[][]}
 def all_paths_source_target(graph)
-  @paths = []
-  @graph = graph
-  @path = [0] # Important - start with node 0
+  paths = []
+  # Stack stores arrays: [current_node, current_path]
+  stack = [[0, []]] # Start at node 0 with an empty path
+  target_node = graph.length - 1
 
-  dfs(0)
+  while !stack.empty?
+    node, path = stack.pop
 
-  @paths
-end
+    # Create the new path by appending the current node
+    current_path = path + [node]
 
-def dfs(node)
-  if node == @graph.length - 1 # Base case
-    @paths << @path.clone # Important - make a copy
-    return
+    if node == target_node
+      paths << current_path # Found a path
+      next
+    end
+
+    # Explore neighbors
+    graph[node].each do |neighbor|
+      stack.push([neighbor, current_path])
+    end
   end
 
-  @graph[node].each do |neighbor| # Recursive step
-    @path << neighbor # Important
-    dfs(neighbor)
-    @path.pop # Important - backtrack
-  end
+  paths
 end
 ```
 
@@ -859,22 +857,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [797. All Paths From Source to Target - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/797-all-paths-from-source-to-target) for a better experience!
+Visit original link: [797. All Paths From Source to Target - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/797-all-paths-from-source-to-target) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

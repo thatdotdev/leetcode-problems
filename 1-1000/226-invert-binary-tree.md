@@ -1,8 +1,6 @@
 # 226. Invert Binary Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [226. Invert Binary Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/226-invert-binary-tree) for a better experience!
+Visit original link: [226. Invert Binary Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/226-invert-binary-tree) for a better experience!
 
 LeetCode link: [226. Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree), difficulty: **Easy**.
 
@@ -12,7 +10,7 @@ Given the `root` of a binary tree, invert the tree, and return *its root*.
 
 ### [Example 1]
 
-![](../images/examples/226_1.jpg)
+![](../../images/examples/226_1.jpg)
 
 **Input**: `root = [4,2,7,1,3,6,9]`
 
@@ -20,7 +18,7 @@ Given the `root` of a binary tree, invert the tree, and return *its root*.
 
 ### [Example 2]
 
-![](../images/examples/226_2.jpg)
+![](../../images/examples/226_2.jpg)
 
 **Input**: `root = [2,1,3]`
 
@@ -82,22 +80,9 @@ class Solution:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [226. Invert Binary Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/226-invert-binary-tree) for a better experience!
+Visit original link: [226. Invert Binary Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/226-invert-binary-tree) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

@@ -1,8 +1,6 @@
 # 27. Remove Element - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [27. Remove Element - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/27-remove-element) for a better experience!
+Visit original link: [27. Remove Element - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/27-remove-element) for a better experience!
 
 LeetCode link: [27. Remove Element](https://leetcode.com/problems/remove-element), difficulty: **Easy**.
 
@@ -59,7 +57,7 @@ It does not matter what you leave beyond the returned k (hence they are undersco
   <summary>Hint 2</summary>
   We can move all the occurrences of this element to the end of the array. Use two pointers!
 
-  ![](../images/hints/27_2.png)
+  ![](../../images/hints/27_2.png)
 </details>
 
 <details>
@@ -70,6 +68,152 @@ It does not matter what you leave beyond the returned k (hence they are undersco
 </details>
 
 ## Intuition 1
+
+- The `fast and slow pointer approach` means that both pointers initially point to the head of the array, and then one pointer moves faster.
+- For this question, under what circumstances should the fast pointer move faster? When the value corresponding to the fast pointer is equal to *val*. The slow pointer must ensure that each value it passes through is not equal to *val*.
+- The swap of values ​​occurs when the value pointed by the fast pointer is not equal to *val*, and the value pointed by the slow pointer is equal to *val*.
+- This method is not easy to think of, but it is more concise than `two pointers of left and right`.
+
+## Complexity
+
+- Time complexity: `O(N)`.
+- Space complexity: `O(1)`.
+
+## Java
+
+```java
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        var slowIndex = 0;
+
+        for (var num : nums) { // This line is the most important. You'd better memorize it.
+            if (num != val) {
+                nums[slowIndex] = num;
+                slowIndex += 1;
+            }
+        }
+
+        return slowIndex;
+    }
+}
+```
+
+## Python
+
+```python
+class Solution:
+    def removeElement(self, nums: List[int], val: int) -> int:
+        slow_index = 0
+
+        for num in nums: # This line is the most important. You'd better memorize it.
+            if num != val:
+                nums[slow_index] = num
+                slow_index += 1
+
+        return slow_index
+```
+
+## C++
+
+```cpp
+class Solution {
+public:
+    int removeElement(vector<int>& nums, int val) {
+        auto slow_index = 0;
+
+        for (auto num : nums) { // This line is the most important. You'd better memorize it.
+            if (num != val) {
+                nums[slow_index] = num;
+                slow_index += 1;
+            }
+        }
+
+        return slow_index;
+    }
+};
+```
+
+## JavaScript
+
+```javascript
+var removeElement = function (nums, val) {
+  let slowIndex = 0
+
+  nums.forEach((num) => { // This line is the most important. You'd better memorize it.
+    if (num != val) {
+      nums[slowIndex] = num
+      slowIndex += 1
+    }
+  })
+
+  return slowIndex
+};
+```
+
+## C#
+
+```csharp
+public class Solution
+{
+    public int RemoveElement(int[] nums, int val)
+    {
+        int slowIndex = 0;
+
+        foreach (int num in nums) // This line is the most important. You'd better memorize it.
+        {
+            if (num != val)
+            {
+                nums[slowIndex] = num;
+                slowIndex += 1;
+            }
+        }
+
+        return slowIndex;
+    }
+}
+```
+
+## Go
+
+```go
+func removeElement(nums []int, val int) int {
+    slowIndex := 0
+
+    for _, num := range nums { // This line is the most important. You'd better memorize it.
+        if num != val {
+            nums[slowIndex] = num
+            slowIndex += 1
+        }
+    }
+
+    return slowIndex
+}
+```
+
+## Ruby
+
+```ruby
+def remove_element(nums, val)
+  slow_index = 0
+
+  nums.each do |num| # This line is the most important. You'd better memorize it.
+    if num != val
+      nums[slow_index] = num
+      slow_index += 1
+    end
+  end
+
+  slow_index
+end
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 - `Two pointers`, one on the left and one on the right. The left one points to the head of the array, and the right one points to the tail of the array.
 - If the value pointed by the left pointer is found to be equal to **val**, and the value pointed by the right pointer is not equal to *val*, then swap the two the values.
@@ -284,168 +428,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-- The `fast and slow pointer approach` means that both pointers initially point to the head of the array, and then one pointer moves faster.
-- For this question, under what circumstances should the fast pointer move faster? When the value corresponding to the fast pointer is equal to *val*. The slow pointer must ensure that each value it passes through is not equal to *val*.
-- The swap of values ​​occurs when the value pointed by the fast pointer is not equal to *val*, and the value pointed by the slow pointer is equal to *val*.
-- This method is not easy to think of, but it is more concise than `two pointers of left and right`.
-
-## Complexity
-
-- Time complexity: `O(N)`.
-- Space complexity: `O(1)`.
-
-## Java
-
-```java
-class Solution {
-    public int removeElement(int[] nums, int val) {
-        var slowIndex = 0;
-
-        for (var num : nums) { // This line is the most important. You'd better memorize it.
-            if (num != val) {
-                nums[slowIndex] = num;
-                slowIndex += 1;
-            }
-        }
-
-        return slowIndex;
-    }
-}
-```
-
-## Python
-
-```python
-class Solution:
-    def removeElement(self, nums: List[int], val: int) -> int:
-        slow_index = 0
-
-        for num in nums: # This line is the most important. You'd better memorize it.
-            if num != val:
-                nums[slow_index] = num
-                slow_index += 1
-
-        return slow_index
-```
-
-## C++
-
-```cpp
-class Solution {
-public:
-    int removeElement(vector<int>& nums, int val) {
-        auto slow_index = 0;
-
-        for (auto num : nums) { // This line is the most important. You'd better memorize it.
-            if (num != val) {
-                nums[slow_index] = num;
-                slow_index += 1;
-            }
-        }
-
-        return slow_index;
-    }
-};
-```
-
-## JavaScript
-
-```javascript
-var removeElement = function (nums, val) {
-  let slowIndex = 0
-
-  nums.forEach((num) => { // This line is the most important. You'd better memorize it.
-    if (num != val) {
-      nums[slowIndex] = num
-      slowIndex += 1
-    }
-  })
-
-  return slowIndex
-};
-```
-
-## C#
-
-```csharp
-public class Solution
-{
-    public int RemoveElement(int[] nums, int val)
-    {
-        int slowIndex = 0;
-
-        foreach (int num in nums) // This line is the most important. You'd better memorize it.
-        {
-            if (num != val)
-            {
-                nums[slowIndex] = num;
-                slowIndex += 1;
-            }
-        }
-
-        return slowIndex;
-    }
-}
-```
-
-## Go
-
-```go
-func removeElement(nums []int, val int) int {
-    slowIndex := 0
-
-    for _, num := range nums { // This line is the most important. You'd better memorize it.
-        if num != val {
-            nums[slowIndex] = num
-            slowIndex += 1
-        }
-    }
-
-    return slowIndex
-}
-```
-
-## Ruby
-
-```ruby
-def remove_element(nums, val)
-  slow_index = 0
-
-  nums.each do |num| # This line is the most important. You'd better memorize it.
-    if num != val
-      nums[slow_index] = num
-      slow_index += 1
-    end
-  end
-
-  slow_index
-end
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [27. Remove Element - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/27-remove-element) for a better experience!
+Visit original link: [27. Remove Element - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/27-remove-element) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

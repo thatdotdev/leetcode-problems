@@ -1,8 +1,6 @@
 # 3558. Number of Ways to Assign Edge Weights I - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [3558. Number of Ways to Assign Edge Weights I - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3558-number-of-ways-to-assign-edge-weights-i) for a better experience!
+Visit original link: [3558. Number of Ways to Assign Edge Weights I - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3558-number-of-ways-to-assign-edge-weights-i) for a better experience!
 
 LeetCode link: [3558. Number of Ways to Assign Edge Weights I](https://leetcode.com/problems/number-of-ways-to-assign-edge-weights-i), difficulty: **Hard**.
 
@@ -22,7 +20,7 @@ Since the answer may be large, return it **modulo** `10^9 + 7`.
 
 ### [Example 1]
 
-![](../images/examples/3558_1.png)
+![](../../images/examples/3558_1.png)
 
 **Input**: `edges = [[1,2]]`
 
@@ -38,7 +36,7 @@ Since the answer may be large, return it **modulo** `10^9 + 7`.
 
 ### [Example 2]
 
-![](../images/examples/3558_2.png)
+![](../../images/examples/3558_2.png)
 
 **Input**: `edges = [[1,2],[1,3],[3,4],[3,5]]`
 
@@ -696,22 +694,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [3558. Number of Ways to Assign Edge Weights I - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3558-number-of-ways-to-assign-edge-weights-i) for a better experience!
+Visit original link: [3558. Number of Ways to Assign Edge Weights I - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3558-number-of-ways-to-assign-edge-weights-i) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

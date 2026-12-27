@@ -1,8 +1,6 @@
 # 117. Populating Next Right Pointers in Each Node II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [117. Populating Next Right Pointers in Each Node II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/117-populating-next-right-pointers-in-each-node-ii) for a better experience!
+Visit original link: [117. Populating Next Right Pointers in Each Node II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/117-populating-next-right-pointers-in-each-node-ii) for a better experience!
 
 LeetCode link: [117. Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii), difficulty: **Medium**.
 
@@ -25,7 +23,7 @@ Initially, all next pointers are set to `NULL`.
 
 ### [Example 1]
 
-![](../images/examples/117_1.png)
+![](../../images/examples/117_1.png)
 
 **Input**: `root = [1,2,3,4,5,null,7]`
 
@@ -49,7 +47,67 @@ Initially, all next pointers are set to `NULL`.
 
 ## Intuition 1
 
-We need to connect nodes at the same level. A standard Breadth-First Search (BFS) using a queue takes O(N) space. However, the problem asks for O(1) extra space. Notice that once a level's `next` pointers are fully connected, it forms a linked list. We can traverse the current level as a linked list to find all children and link them up to form the next level's linked list. By using a dummy node for the next level, we can easily keep track of the start of the next level.
+
+
+## Complexity
+
+- Time complexity: `O(n)`.
+- Space complexity: `O(n)`.
+
+## Python
+
+```python
+"""
+# Definition for a Node.
+class Node:
+    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):
+        self.val = val
+        self.left = left
+        self.right = right
+        self.next = next
+"""
+
+class Solution:
+    def connect(self, root: 'Node') -> 'Node':
+        if root is None:
+            return
+
+        queue = deque([root]) # key 1. Breadth First Search need a queue.
+
+        while queue:
+            size = len(queue)
+            prev = None
+            
+            for _ in range(size): # key 2: Go through all nodes (previous level) in queue.
+                node = queue.popleft()
+
+                if prev:
+                    prev.next = node # key 3
+
+                prev = node # key 4
+
+                if node.left:
+                    queue.append(node.left)
+
+                if node.right:
+                    queue.append(node.right)
+        
+        return root
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
+
+We need to connect nodes at the same level. A standard Breadth-First Search (BFS) using a queue takes O(N) space.
+
+However, the problem asks for O(1) extra space. Notice that once a level's `next` pointers are fully connected, it forms a linked list. We can traverse the current level as a linked list to find all children and link them up to form the next level's linked list.
+
+By using a dummy node for the next level, we can easily keep track of the start of the next level.
 
 ## Step-by-Step Solution
 
@@ -648,78 +706,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-
-
-## Complexity
-
-- Time complexity: `O(n)`.
-- Space complexity: `O(n)`.
-
-## Python
-
-```python
-"""
-# Definition for a Node.
-class Node:
-    def __init__(self, val: int = 0, left: 'Node' = None, right: 'Node' = None, next: 'Node' = None):
-        self.val = val
-        self.left = left
-        self.right = right
-        self.next = next
-"""
-
-class Solution:
-    def connect(self, root: 'Node') -> 'Node':
-        if root is None:
-            return
-
-        queue = deque([root]) # key 1. Breadth First Search need a queue.
-
-        while queue:
-            size = len(queue)
-            prev = None
-            
-            for _ in range(size): # key 2: Go through all nodes (previous level) in queue.
-                node = queue.popleft()
-
-                if prev:
-                    prev.next = node # key 3
-
-                prev = node # key 4
-
-                if node.left:
-                    queue.append(node.left)
-
-                if node.right:
-                    queue.append(node.right)
-        
-        return root
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [117. Populating Next Right Pointers in Each Node II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/117-populating-next-right-pointers-in-each-node-ii) for a better experience!
+Visit original link: [117. Populating Next Right Pointers in Each Node II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/117-populating-next-right-pointers-in-each-node-ii) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

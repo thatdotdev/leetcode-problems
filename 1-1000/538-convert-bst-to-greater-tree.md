@@ -1,8 +1,6 @@
 # 538. Convert BST to Greater Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [538. Convert BST to Greater Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/538-convert-bst-to-greater-tree) for a better experience!
+Visit original link: [538. Convert BST to Greater Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/538-convert-bst-to-greater-tree) for a better experience!
 
 LeetCode link: [538. Convert BST to Greater Tree](https://leetcode.com/problems/convert-bst-to-greater-tree), difficulty: **Medium**.
 
@@ -20,7 +18,7 @@ As a reminder, a *binary search tree* is a tree that satisfies these constraints
 
 ### [Example 1]
 
-![](../images/examples/538_1.png)
+![](../../images/examples/538_1.png)
 
 **Input**: `root = [4,1,6,0,2,5,7,null,null,null,3,null,null,null,8]`
 
@@ -41,12 +39,43 @@ As a reminder, a *binary search tree* is a tree that satisfies these constraints
 
 ## Intuition
 
-You can traverse a binary tree in any order you want, not limited to just the three: preorder, inorder, and postorder!
+- You can traverse a binary tree in any order you want, not limited to just the three: `preorder`, `inorder`, and `postorder`!
+- The first thing to determine is which node serves as the starting node. Give it some thought; the answer can be found below.
+
+## Step-by-Step Solution
+
+1. The solution begins at the rightmost node; since it holds the maximum value, it remains unchanged.
+2. Next is its parent node, which holds the second-largest value.
+3. Therefore, the code structure is as follows:
+
+    ```ruby
+    def convertBST(root)
+        increment = 0
+        traverse(root)
+        return root
+    end
+
+    def traverse(node)
+        if node is None
+            return None
+        end
+        
+        # The processing order is: right -> node -> left. Getting the order right ensures the correct result.
+        traverse(node.right) 
+        node.val += increment # We will focus on this 'increment' variable; it must be cumulative. For now, let's assume it starts at 0.
+        # Line A.
+        traverse(node.left)
+    end
+    ```
+4. After running the code above, you will find that `node.val` remains unchanged, even though the logic flow works correctly. By simply adding `increment = node.val` at `Line A`, the requirements of the problem are met.
 
 ## Complexity
 
-- Time complexity: `O(n)`.
-- Space complexity: `O(n)`.
+> - **Time Complexity**: `O(N)`. We traversed each node once. 
+- **Space Complexity**: `O(H)`. The space complexity of recursive calls is primarily determined by the maximum depth of the recursion stack (i.e., the maximum height (H) of the recursion tree), typically expressed as `O(H)`.
+
+- Time complexity: `O(N)`.
+- Space complexity: `O(H)`.
 
 ## Python
 
@@ -68,10 +97,11 @@ class Solution:
         if node is None:
             return None
         
+        # The processing order is: right -> node -> left. Getting the order right ensures the correct result.
         self.traverse(node.right)
 
-        node.val += self.increment
-        self.increment = node.val
+        node.val += self.increment # We will focus on this 'increment' variable; it must be cumulative. For now, let's assume it starts at 0.
+        self.increment = node.val # key line
         
         self.traverse(node.left)
 
@@ -83,22 +113,9 @@ class Solution:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [538. Convert BST to Greater Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/538-convert-bst-to-greater-tree) for a better experience!
+Visit original link: [538. Convert BST to Greater Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/538-convert-bst-to-greater-tree) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

@@ -1,8 +1,6 @@
 # 3691. Maximum Total Subarray Value II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [3691. Maximum Total Subarray Value II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3691-maximum-total-subarray-value-ii) for a better experience!
+Visit original link: [3691. Maximum Total Subarray Value II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3691-maximum-total-subarray-value-ii) for a better experience!
 
 LeetCode link: [3691. Maximum Total Subarray Value II](https://leetcode.com/problems/maximum-total-subarray-value-ii), difficulty: **Hard**.
 
@@ -28,10 +26,13 @@ A **subarray** is a contiguous **non-empty** sequence of elements within an arra
 
 **Explanation**: 
 
-<p>One optimal approach is:<br>
-- Choose <code>nums[0..1] = [1, 3]</code>. The maximum is 3 and the minimum is 1, giving a value of <code>3 - 1 = 2</code>.<br>
-- Choose <code>nums[0..2] = [1, 3, 2]</code>. The maximum is still 3 and the minimum is still 1, so the value is also <code>3 - 1 = 2</code>.<br>
-Adding these gives <code>2 + 2 = 4</code>.</p>
+<p>One optimal approach is:</p>
+
+<ul>
+<li>Choose <code>nums[0..1] = [1, 3]</code>. The maximum is 3 and the minimum is 1, giving a value of <code>3 - 1 = 2</code>.</li>
+<li>Choose <code>nums[0..2] = [1, 3, 2]</code>. The maximum is still 3 and the minimum is still 1, so the value is also <code>3 - 1 = 2</code>.
+Adding these gives <code>2 + 2 = 4</code>.</li>
+</ul>
 
 
 ### [Example 2]
@@ -42,11 +43,14 @@ Adding these gives <code>2 + 2 = 4</code>.</p>
 
 **Explanation**: 
 
-<p>One optimal approach is:<br>
-- Choose <code>nums[0..3] = [4, 2, 5, 1]</code>. The maximum is 5 and the minimum is 1, giving a value of <code>5 - 1 = 4</code>.<br>
-- Choose <code>nums[1..3] = [2, 5, 1]</code>. The maximum is 5 and the minimum is 1, so the value is also <code>4</code>.<br>
-- Choose <code>nums[2..3] = [5, 1]</code>. The maximum is 5 and the minimum is 1, so the value is again <code>4</code>.<br>
-Adding these gives <code>4 + 4 + 4 = 12</code>.</p>
+<p>One optimal approach is:</p>
+
+<ul>
+<li>Choose <code>nums[0..3] = [4, 2, 5, 1]</code>. The maximum is 5 and the minimum is 1, giving a value of <code>5 - 1 = 4</code>.</li>
+<li>Choose <code>nums[1..3] = [2, 5, 1]</code>. The maximum is 5 and the minimum is 1, so the value is also <code>4</code>.</li>
+<li>Choose <code>nums[2..3] = [5, 1]</code>. The maximum is 5 and the minimum is 1, so the value is again <code>4</code>.
+Adding these gives <code>4 + 4 + 4 = 12</code>.</li>
+</ul>
 
 
 ### [Constraints]
@@ -1088,22 +1092,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [3691. Maximum Total Subarray Value II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3691-maximum-total-subarray-value-ii) for a better experience!
+Visit original link: [3691. Maximum Total Subarray Value II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3691-maximum-total-subarray-value-ii) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

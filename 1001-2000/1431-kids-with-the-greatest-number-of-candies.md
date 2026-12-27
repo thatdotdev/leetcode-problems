@@ -1,8 +1,6 @@
 # 1431. Kids With the Greatest Number of Candies - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [1431. Kids With the Greatest Number of Candies - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1431-kids-with-the-greatest-number-of-candies) for a better experience!
+Visit original link: [1431. Kids With the Greatest Number of Candies - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1431-kids-with-the-greatest-number-of-candies) for a better experience!
 
 LeetCode link: [1431. Kids With the Greatest Number of Candies](https://leetcode.com/problems/kids-with-the-greatest-number-of-candies), difficulty: **Easy**.
 
@@ -22,12 +20,15 @@ Note that **multiple** kids can have the **greatest** number of candies.
 
 **Explanation**: 
 
-<p>If you give all extraCandies to:<br>
-- Kid 1, they will have 2 + 3 = 5 candies, which is the greatest among the kids.<br>
-- Kid 2, they will have 3 + 3 = 6 candies, which is the greatest among the kids.<br>
-- Kid 3, they will have 5 + 3 = 8 candies, which is the greatest among the kids.<br>
-- Kid 4, they will have 1 + 3 = 4 candies, which is not the greatest among the kids.<br>
-- Kid 5, they will have 3 + 3 = 6 candies, which is the greatest among the kids.</p>
+<p>If you give all extraCandies to:</p>
+
+<ul>
+<li>Kid 1, they will have 2 + 3 = 5 candies, which is the greatest among the kids.</li>
+<li>Kid 2, they will have 3 + 3 = 6 candies, which is the greatest among the kids.</li>
+<li>Kid 3, they will have 5 + 3 = 8 candies, which is the greatest among the kids.</li>
+<li>Kid 4, they will have 1 + 3 = 4 candies, which is not the greatest among the kids.</li>
+<li>Kid 5, they will have 3 + 3 = 6 candies, which is the greatest among the kids.</li>
+</ul>
 
 
 ### [Example 2]
@@ -186,22 +187,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [1431. Kids With the Greatest Number of Candies - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1431-kids-with-the-greatest-number-of-candies) for a better experience!
+Visit original link: [1431. Kids With the Greatest Number of Candies - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1431-kids-with-the-greatest-number-of-candies) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

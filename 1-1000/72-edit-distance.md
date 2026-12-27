@@ -1,8 +1,6 @@
 # 72. Edit Distance - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [72. Edit Distance - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/72-edit-distance) for a better experience!
+Visit original link: [72. Edit Distance - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/72-edit-distance) for a better experience!
 
 LeetCode link: [72. Edit Distance](https://leetcode.com/problems/edit-distance), difficulty: **Medium**.
 
@@ -103,7 +101,7 @@ After reading the above, do you feel that "dynamic programming" is not that diff
 2. Initialize the value of the array `dp`.
     - Use an example:
 
-    ```
+    ```ruby
     After initialization, the 'dp' array would be:  
     #     r o s
     #   0 1 2 3 # dp[0]
@@ -118,20 +116,20 @@ After reading the above, do you feel that "dynamic programming" is not that diff
 
 3. Fill in the `dp` grid data **in order** according to an example.
 
-    ```
+    ```ruby
     1. Convert `h` to `ros`. 
     #     r o s
     #   0 1 2 3
     # h 1 1 2 3 # dp[1]
     ```
-    ```
+    ```ruby
     2. Convert `ho` to `ros`. 
     #     r o s
     #   0 1 2 3
     # h 1 1 2 3
     # o 2 2 1 2
     ```
-    ```
+    ```ruby
     3. Convert `hor` to `ros`. 
     #     r o s
     #   0 1 2 3
@@ -139,7 +137,7 @@ After reading the above, do you feel that "dynamic programming" is not that diff
     # o 2 2 1 2
     # r 3 2 2 2
     ```
-    ```
+    ```ruby
     4. Convert `hors` to `ros`. 
     #     r o s
     #   0 1 2 3
@@ -148,7 +146,7 @@ After reading the above, do you feel that "dynamic programming" is not that diff
     # r 3 2 2 2
     # s 4 3 3 2
     ```
-    ```
+    ```ruby
     5. Convert `horse` to `ros`. 
     #     r o s
     #   0 1 2 3
@@ -376,22 +374,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [72. Edit Distance - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/72-edit-distance) for a better experience!
+Visit original link: [72. Edit Distance - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/72-edit-distance) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

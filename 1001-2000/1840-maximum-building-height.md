@@ -1,8 +1,6 @@
 # 1840. Maximum Building Height - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [1840. Maximum Building Height - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1840-maximum-building-height) for a better experience!
+Visit original link: [1840. Maximum Building Height - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1840-maximum-building-height) for a better experience!
 
 LeetCode link: [1840. Maximum Building Height](https://leetcode.com/problems/maximum-building-height), difficulty: **Hard**.
 
@@ -24,7 +22,7 @@ Return *the **maximum possible height** of the **tallest** building*.
 
 ### [Example 1]
 
-![](../images/examples/1840_1.png)
+![](../../images/examples/1840_1.png)
 
 **Input**: `n = 5, restrictions = [[2,1],[4,1]]`
 
@@ -38,7 +36,7 @@ We can build the buildings with heights [0,1,2,1,2], and the tallest building ha
 
 ### [Example 2]
 
-![](../images/examples/1840_2.png)
+![](../../images/examples/1840_2.png)
 
 **Input**: `n = 6, restrictions = []`
 
@@ -52,7 +50,7 @@ We can build the buildings with heights [0,1,2,3,4,5], and the tallest building 
 
 ### [Example 3]
 
-![](../images/examples/1840_3.png)
+![](../../images/examples/1840_3.png)
 
 **Input**: `n = 10, restrictions = [[5,3],[2,5],[7,4],[10,3]]`
 
@@ -511,22 +509,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [1840. Maximum Building Height - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1840-maximum-building-height) for a better experience!
+Visit original link: [1840. Maximum Building Height - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1840-maximum-building-height) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

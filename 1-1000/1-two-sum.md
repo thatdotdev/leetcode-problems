@@ -1,8 +1,6 @@
 # 1. Two Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [1. Two Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1-two-sum) for a better experience!
+Visit original link: [1. Two Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1-two-sum) for a better experience!
 
 LeetCode link: [1. Two Sum](https://leetcode.com/problems/two-sum), difficulty: **Easy**.
 
@@ -70,13 +68,7 @@ You can return the answer in any order.
 ## Intuition 1
 
 1. The time complexity of the brute force solution is `O(n^2)`. To improve efficiency, you can sort the array, and then use **two pointers**, one pointing to the head of the array and the other pointing to the tail of the array, and decide `left += 1` or `right -= 1` according to the comparison of `sum` and `target`.
-
-2. After sorting an array of numbers, if you want to know the original `index` corresponding to a certain value, there are two solutions:
-
-<details><summary>Click to view the answer</summary><p>
-    - Solution 1: Bring the `index` when sorting, that is, the object to be sorted is an array of tuples of `(num, index)`. This technique **must be mastered**, as it will be used in many questions.
-    - Solution 2: Use `index()` method to find it. I have discussed this in another solution.
-</p></details>
+2. After finding the two values which `sum` is `target`, you can use the `index()` method to find the `index` corresponding to the value.
 
 ## Complexity
 
@@ -88,23 +80,28 @@ You can return the answer in any order.
 ```python
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        num_index_list = [(num, i) for i, num in enumerate(nums)]
-        num_index_list.sort()
+        original_nums = nums.copy()
+        nums.sort()
 
         left = 0
         right = len(nums) - 1
 
         while left < right:
-            sum_ = num_index_list[left][0] + num_index_list[right][0]
-            
+            sum_ = nums[left] + nums[right]
+
             if sum_ == target:
-                return [num_index_list[left][1], num_index_list[right][1]]
+                break
 
             if sum_ < target:
                 left += 1
                 continue
 
             right -= 1
+
+        return [
+            original_nums.index(nums[left]),
+            len(nums) - 1 - original_nums[::-1].index(nums[right])
+        ]
 ```
 
 ## Other languages
@@ -283,7 +280,13 @@ end
 ## Intuition 3
 
 1. The time complexity of the brute force solution is `O(n^2)`. To improve efficiency, you can sort the array, and then use **two pointers**, one pointing to the head of the array and the other pointing to the tail of the array, and decide `left += 1` or `right -= 1` according to the comparison of `sum` and `target`.
-2. After finding the two values which `sum` is `target`, you can use the `index()` method to find the `index` corresponding to the value.
+
+2. After sorting an array of numbers, if you want to know the original `index` corresponding to a certain value, there are two solutions:
+
+<details><summary>Click to view the answer</summary><p>
+    - Solution 1: Bring the `index` when sorting, that is, the object to be sorted is an array of tuples of `(num, index)`. This technique **must be mastered**, as it will be used in many questions.
+    - Solution 2: Use `index()` method to find it. I have discussed this in another solution.
+</p></details>
 
 ## Complexity
 
@@ -295,28 +298,23 @@ end
 ```python
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        original_nums = nums.copy()
-        nums.sort()
+        num_index_list = [(num, i) for i, num in enumerate(nums)]
+        num_index_list.sort()
 
         left = 0
         right = len(nums) - 1
 
         while left < right:
-            sum_ = nums[left] + nums[right]
-
+            sum_ = num_index_list[left][0] + num_index_list[right][0]
+            
             if sum_ == target:
-                break
+                return [num_index_list[left][1], num_index_list[right][1]]
 
             if sum_ < target:
                 left += 1
                 continue
 
             right -= 1
-
-        return [
-            original_nums.index(nums[left]),
-            len(nums) - 1 - original_nums[::-1].index(nums[right])
-        ]
 ```
 
 ## Other languages
@@ -325,22 +323,9 @@ class Solution:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [1. Two Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1-two-sum) for a better experience!
+Visit original link: [1. Two Sum - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1-two-sum) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

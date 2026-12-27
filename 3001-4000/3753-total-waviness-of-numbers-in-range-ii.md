@@ -1,8 +1,6 @@
 # 3753. Total Waviness of Numbers in Range II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [3753. Total Waviness of Numbers in Range II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3753-total-waviness-of-numbers-in-range-ii) for a better experience!
+Visit original link: [3753. Total Waviness of Numbers in Range II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3753-total-waviness-of-numbers-in-range-ii) for a better experience!
 
 LeetCode link: [3753. Total Waviness of Numbers in Range II](https://leetcode.com/problems/total-waviness-of-numbers-in-range-ii), difficulty: **Hard**.
 
@@ -27,12 +25,15 @@ Return the total sum of waviness for all numbers in the range `[num1, num2]`.
 
 **Explanation**: 
 
-<p>In the range <code>[120, 130]</code>:<br>
-- <code>120</code>: middle digit 2 is a peak, waviness = 1.<br>
-- <code>121</code>: middle digit 2 is a peak, waviness = 1.<br>
-- <code>130</code>: middle digit 3 is a peak, waviness = 1.<br>
-- All other numbers in the range have a waviness of 0.<br>
-Thus, total waviness is <code>1 + 1 + 1 = 3</code>.</p>
+<p>In the range <code>[120, 130]</code>:</p>
+
+<ul>
+<li><code>120</code>: middle digit 2 is a peak, waviness = 1.</li>
+<li><code>121</code>: middle digit 2 is a peak, waviness = 1.</li>
+<li><code>130</code>: middle digit 3 is a peak, waviness = 1.</li>
+<li>All other numbers in the range have a waviness of 0.
+Thus, total waviness is <code>1 + 1 + 1 = 3</code>.</li>
+</ul>
 
 
 ### [Example 2]
@@ -43,12 +44,15 @@ Thus, total waviness is <code>1 + 1 + 1 = 3</code>.</p>
 
 **Explanation**: 
 
-<p>In the range <code>[198, 202]</code>:<br>
-- <code>198</code>: middle digit 9 is a peak, waviness = 1.<br>
-- <code>201</code>: middle digit 0 is a valley, waviness = 1.<br>
-- <code>202</code>: middle digit 0 is a valley, waviness = 1.<br>
-- All other numbers in the range have a waviness of 0.<br>
-Thus, total waviness is <code>1 + 1 + 1 = 3</code>.</p>
+<p>In the range <code>[198, 202]</code>:</p>
+
+<ul>
+<li><code>198</code>: middle digit 9 is a peak, waviness = 1.</li>
+<li><code>201</code>: middle digit 0 is a valley, waviness = 1.</li>
+<li><code>202</code>: middle digit 0 is a valley, waviness = 1.</li>
+<li>All other numbers in the range have a waviness of 0.
+Thus, total waviness is <code>1 + 1 + 1 = 3</code>.</li>
+</ul>
 
 
 ### [Example 3]
@@ -886,22 +890,9 @@ func totalWaviness(num1 int64, num2 int64) int64 {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [3753. Total Waviness of Numbers in Range II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/3753-total-waviness-of-numbers-in-range-ii) for a better experience!
+Visit original link: [3753. Total Waviness of Numbers in Range II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/3753-total-waviness-of-numbers-in-range-ii) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

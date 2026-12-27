@@ -1,8 +1,6 @@
 # 160. Intersection of Two Linked Lists - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [160. Intersection of Two Linked Lists - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/160-intersection-of-two-linked-lists) for a better experience!
+Visit original link: [160. Intersection of Two Linked Lists - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/160-intersection-of-two-linked-lists) for a better experience!
 
 LeetCode link: [160. Intersection of Two Linked Lists](https://leetcode.com/problems/intersection-of-two-linked-lists), difficulty: **Easy**.
 
@@ -12,7 +10,7 @@ Given the heads of two singly linked-lists `headA` and `headB`, return _the node
 
 For example, the following two linked lists begin to intersect at node `c1`:
 
-![](../images/examples/160.png)
+![](../../images/examples/160.png)
 
 The test cases are generated such that there are **no cycles** anywhere in the entire linked structure.
 
@@ -20,7 +18,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 1]
 
-![](../images/examples/160_1.png)
+![](../../images/examples/160_1.png)
 
 **Input**: `listA = [4,1,8,4,5], listB = [5,6,1,8,4,5]`
 
@@ -28,7 +26,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 2]
 
-![](../images/examples/160_2.png)
+![](../../images/examples/160_2.png)
 
 **Input**: `intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4]`
 
@@ -36,7 +34,7 @@ The test cases are generated such that there are **no cycles** anywhere in the e
 
 ### [Example 3]
 
-![](../images/examples/160_3.png)
+![](../../images/examples/160_3.png)
 
 **Input**: `listA = [2,6,4], listB = [1,5]`
 
@@ -495,22 +493,9 @@ func getIntersectionNode(headA, headB *ListNode) *ListNode {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [160. Intersection of Two Linked Lists - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/160-intersection-of-two-linked-lists) for a better experience!
+Visit original link: [160. Intersection of Two Linked Lists - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/160-intersection-of-two-linked-lists) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

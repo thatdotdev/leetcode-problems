@@ -1,8 +1,6 @@
 # 450. Delete Node in a BST - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [450. Delete Node in a BST - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/450-delete-node-in-a-bst) for a better experience!
+Visit original link: [450. Delete Node in a BST - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/450-delete-node-in-a-bst) for a better experience!
 
 LeetCode link: [450. Delete Node in a BST](https://leetcode.com/problems/delete-node-in-a-bst), difficulty: **Medium**.
 
@@ -82,56 +80,6 @@ Please notice that another valid answer is [5,2,6,null,4,null,7] and it&#39;s al
 
 class Solution:
     def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
-        if root is None:
-            return None
-
-        if root.val == key:
-            if root.right: # If root has right child, then use the right child to replace root.
-                child = root.right
-                # Keypoint. Move `root.left` to the leftest leaf of root.right
-                while child.left:
-                    child = child.left
-                child.left = root.left
-                return root.right
-            else: # If root doesn't have right child, then use the left child to replace root.
-                return root.left
-        elif root.val > key:
-            root.left = self.deleteNode(root.left, key)
-        else:
-            root.right = self.deleteNode(root.right, key)
-        
-        return root
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-## Intuition 2
-
-
-
-## Complexity
-
-> `h` is the height of the tree. If the tree is balanced, the time complexity drops to `O(log n)`.
-
-- Time complexity: `O(h)`.
-- Space complexity: `O(h)`.
-
-## Python
-
-```python
-# Definition for a binary tree node.
-# class TreeNode:
-#     def __init__(self, val=0, left=None, right=None):
-#         self.val = val
-#         self.left = left
-#         self.right = right
-
-class Solution:
-    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
         dummy = TreeNode(-1) # key 1. Having a dummy is to deal with the condition of `root.val == key`.
         dummy.left = root
         node = root # `node` is one `val == key`.
@@ -173,22 +121,59 @@ class Solution:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
+## Intuition 2
+
+
+
+## Complexity
+
+> `h` is the height of the tree. If the tree is balanced, the time complexity drops to `O(log n)`.
+
+- Time complexity: `O(h)`.
+- Space complexity: `O(h)`.
+
+## Python
+
+```python
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
+        if root is None:
+            return None
+
+        if root.val == key:
+            if root.right: # If root has right child, then use the right child to replace root.
+                child = root.right
+                # Keypoint. Move `root.left` to the leftest leaf of root.right
+                while child.left:
+                    child = child.left
+                child.left = root.left
+                return root.right
+            else: # If root doesn't have right child, then use the left child to replace root.
+                return root.left
+        elif root.val > key:
+            root.left = self.deleteNode(root.left, key)
+        else:
+            root.right = self.deleteNode(root.right, key)
+        
+        return root
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
 
 ---
 
-Visit original link: [450. Delete Node in a BST - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/450-delete-node-in-a-bst) for a better experience!
+Visit original link: [450. Delete Node in a BST - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/450-delete-node-in-a-bst) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

@@ -1,8 +1,6 @@
 # 977. Squares of a Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [977. Squares of a Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/977-squares-of-a-sorted-array) for a better experience!
+Visit original link: [977. Squares of a Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/977-squares-of-a-sorted-array) for a better experience!
 
 LeetCode link: [977. Squares of a Sorted Array](https://leetcode.com/problems/squares-of-a-sorted-array), difficulty: **Easy**.
 
@@ -37,6 +35,115 @@ After sorting, it becomes [0,1,9,16,100].</p>
 - `nums` is sorted in **non-decreasing** order.
 
 ## Intuition 1
+
+
+
+## Complexity
+
+- Time complexity: `O(N * log N)`.
+- Space complexity: `O(N)`.
+
+## Java
+
+```java
+class Solution {
+    public int[] sortedSquares(int[] nums) {
+        for (var i = 0; i < nums.length; i++) {
+            nums[i] *= nums[i];
+        }
+
+        Arrays.sort(nums);
+
+        return nums;
+    }
+}
+```
+
+## Python
+
+```python
+class Solution:
+    def sortedSquares(self, nums: List[int]) -> List[int]:
+        results = [num ** 2 for num in nums]
+
+        results.sort()
+
+        return results
+```
+
+## C++
+
+```cpp
+class Solution {
+public:
+    vector<int> sortedSquares(vector<int>& nums) {
+        for (auto i = 0; i < nums.size(); i++) {
+            nums[i] *= nums[i];
+        }
+
+        sort(nums.begin(), nums.end());
+
+        return nums;
+    }
+};
+```
+
+## JavaScript
+
+```javascript
+var sortedSquares = function (nums) {
+  return _.sortBy(
+    nums.map((num) => num * num)
+  )
+};
+```
+
+## C#
+
+```csharp
+public class Solution
+{
+    public int[] SortedSquares(int[] nums)
+    {
+        for (int i = 0; i < nums.Length; i++)
+            nums[i] *= nums[i];
+
+        Array.Sort(nums);
+
+        return nums;
+    }
+}
+```
+
+## Go
+
+```go
+func sortedSquares(nums []int) []int {
+    for i, _ := range nums {
+        nums[i] *= nums[i]
+    }
+
+    sort.Sort(sort.IntSlice(nums))
+
+    return nums
+}
+```
+
+## Ruby
+
+```ruby
+def sorted_squares(nums)
+  nums.map { |num| num ** 2 }.sort
+end
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 - The smallest number in the array is inside the array, and it needs to be traversed to find it, which is not very convenient.
 - But if we think in reverse, can we prioritize other numbers more conveniently? So which numbers should be prioritized?
@@ -239,131 +346,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-
-
-## Complexity
-
-- Time complexity: `O(N * log N)`.
-- Space complexity: `O(N)`.
-
-## Java
-
-```java
-class Solution {
-    public int[] sortedSquares(int[] nums) {
-        for (var i = 0; i < nums.length; i++) {
-            nums[i] *= nums[i];
-        }
-
-        Arrays.sort(nums);
-
-        return nums;
-    }
-}
-```
-
-## Python
-
-```python
-class Solution:
-    def sortedSquares(self, nums: List[int]) -> List[int]:
-        results = [num ** 2 for num in nums]
-
-        results.sort()
-
-        return results
-```
-
-## C++
-
-```cpp
-class Solution {
-public:
-    vector<int> sortedSquares(vector<int>& nums) {
-        for (auto i = 0; i < nums.size(); i++) {
-            nums[i] *= nums[i];
-        }
-
-        sort(nums.begin(), nums.end());
-
-        return nums;
-    }
-};
-```
-
-## JavaScript
-
-```javascript
-var sortedSquares = function (nums) {
-  return _.sortBy(
-    nums.map((num) => num * num)
-  )
-};
-```
-
-## C#
-
-```csharp
-public class Solution
-{
-    public int[] SortedSquares(int[] nums)
-    {
-        for (int i = 0; i < nums.Length; i++)
-            nums[i] *= nums[i];
-
-        Array.Sort(nums);
-
-        return nums;
-    }
-}
-```
-
-## Go
-
-```go
-func sortedSquares(nums []int) []int {
-    for i, _ := range nums {
-        nums[i] *= nums[i]
-    }
-
-    sort.Sort(sort.IntSlice(nums))
-
-    return nums
-}
-```
-
-## Ruby
-
-```ruby
-def sorted_squares(nums)
-  nums.map { |num| num ** 2 }.sort
-end
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [977. Squares of a Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/977-squares-of-a-sorted-array) for a better experience!
+Visit original link: [977. Squares of a Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/977-squares-of-a-sorted-array) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

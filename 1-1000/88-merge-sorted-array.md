@@ -1,8 +1,6 @@
 # 88. Merge Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [88. Merge Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/88-merge-sorted-array) for a better experience!
+Visit original link: [88. Merge Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/88-merge-sorted-array) for a better experience!
 
 LeetCode link: [88. Merge Sorted Array](https://leetcode.com/problems/merge-sorted-array), difficulty: **Easy**.
 
@@ -72,7 +70,15 @@ Follow up: Can you come up with an algorithm that runs in `O(m + n)` time?
 - If you don’t ask yourself this question, you’d normally just go left to right. But in that case, a problem arises: if the current number in `nums1` is not the smallest, it can’t be directly replaced and needs to be stored somewhere temporarily. A simple workaround is to create a new empty array to hold the final result, and then copy that array back into `nums1`. But this increases the amount of code you need to write.
 - Therefore, it’s better to place the numbers in order from right to left.
 
+## Step-by-Step Solution
+
+## Solution 1: Traverse `nums1` from right to left; a single pass is sufficient to get the correct result.
+## Solution 2: Traverse `nums1` from left to right; this works as long as you create a new array, `result`, to store the output—again, a single pass is all that’s needed.
+
 ## Complexity
+
+> - **Time Complexity**: `O(m + n)`.
+- **Space Complexity**: `O(m + n)`.
 
 - Time complexity: `m + n`.
 - Space complexity: `m + n`.
@@ -181,22 +187,9 @@ class Solution {
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [88. Merge Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/88-merge-sorted-array) for a better experience!
+Visit original link: [88. Merge Sorted Array - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/88-merge-sorted-array) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

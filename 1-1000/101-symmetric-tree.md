@@ -1,8 +1,6 @@
 # 101. Symmetric Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [101. Symmetric Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/101-symmetric-tree) for a better experience!
+Visit original link: [101. Symmetric Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/101-symmetric-tree) for a better experience!
 
 LeetCode link: [101. Symmetric Tree](https://leetcode.com/problems/symmetric-tree), difficulty: **Easy**.
 
@@ -14,7 +12,7 @@ Given the `root` of a binary tree, *check whether it is a mirror of itself* (i.e
 
 ### [Example 1]
 
-![](../images/examples/101_1.jpg)
+![](../../images/examples/101_1.jpg)
 
 **Input**: `root = [1,2,2,3,4,4,3]`
 
@@ -22,7 +20,7 @@ Given the `root` of a binary tree, *check whether it is a mirror of itself* (i.e
 
 ### [Example 2]
 
-![](../images/examples/101_2.jpg)
+![](../../images/examples/101_2.jpg)
 
 **Input**: `root = [1,2,2,null,3,null,3]`
 
@@ -72,22 +70,9 @@ def is_symmetric(node1, node2):
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [101. Symmetric Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/101-symmetric-tree) for a better experience!
+Visit original link: [101. Symmetric Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/101-symmetric-tree) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

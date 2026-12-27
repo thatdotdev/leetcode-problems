@@ -1,8 +1,6 @@
 # 1049. Last Stone Weight II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [1049. Last Stone Weight II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1049-last-stone-weight-ii) for a better experience!
+Visit original link: [1049. Last Stone Weight II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1049-last-stone-weight-ii) for a better experience!
 
 LeetCode link: [1049. Last Stone Weight II](https://leetcode.com/problems/last-stone-weight-ii), difficulty: **Medium**.
 
@@ -62,6 +60,218 @@ we can combine 1 and 1 to get 0, so the array converts to [1], then that&#39;s t
 </details>
 
 ## Intuition 1
+
+In solution 1, the traversal order is **from right to left** which really matters.
+
+During the interview, you need to remember it. Is there any way to not worry about the traversal order?
+
+<details><summary>Click to view the answer</summary><p> As long as you copy the original `dp` and reference the value of the copy, you don't have to worry about the original `dp` value being modified. </p></details>
+
+## Complexity
+
+- Time complexity: `O(n * sum/2)`.
+- Space complexity: `O(n * sum/2)`.
+
+## Python
+
+```python
+class Solution:
+    def lastStoneWeightII(self, stones: List[int]) -> int:
+        sum_ = sum(stones)
+
+        dp = [False] * (sum_ // 2 + 1)
+        dp[0] = True
+
+        for stone in stones:
+            dc = dp.copy()
+
+            for j in range(stone, len(dp)):
+                dp[j] = dc[j] or dc[j - stone]
+
+        for i in range(len(dp) - 1, -1, -1):
+            if dp[i]:
+                return sum_ - i * 2
+```
+
+## C#
+
+```csharp
+public class Solution
+{
+    public int LastStoneWeightII(int[] stones)
+    {
+        int sum = stones.Sum();
+
+        var dp = new bool[sum / 2 + 1];
+        dp[0] = true;
+
+        foreach (int stone in stones)
+        {
+            var dc = (bool[]) dp.Clone();
+
+            for (var j = stone; j < dp.Length; j++)
+            {
+                dp[j] = dc[j] || dc[j - stone];
+            }
+        }
+
+        for (var j = dp.GetUpperBound(0); j >= 0; j--)
+        {
+            if (dp[j])
+            {
+                return sum - j * 2;
+            }
+        }
+
+        throw new ArithmeticException("lastStoneWeightII() has a logical error!");
+    }
+}
+```
+
+## C++
+
+```cpp
+class Solution {
+public:
+    int lastStoneWeightII(vector<int>& stones) {
+        auto sum = reduce(stones.begin(), stones.end());
+
+        auto dp = vector<bool>(sum / 2 + 1);
+        dp[0] = true;
+
+        for (auto stone : stones) {
+            auto dc = dp;
+
+            for (auto j = stone; j < dp.size(); j++) {
+                dp[j] = dc[j] || dc[j - stone];
+            }
+        }
+
+        for (auto i = dp.size() - 1; i >= 0; i--) {
+            if (dp[i]) {
+                return sum - i * 2;
+            }
+        }
+
+        throw logic_error("lastStoneWeightII() has a logical error!");
+    }
+};
+```
+
+## Java
+
+```java
+class Solution {
+    public int lastStoneWeightII(int[] stones) {
+        var sum = IntStream.of(stones).sum();
+
+        var dp = new boolean[sum / 2 + 1];
+        dp[0] = true;
+
+        for (var stone : stones) {
+            var dc = dp.clone();
+
+            for (var j = stone; j < dp.length; j++) {
+                dp[j] = dc[j] || dc[j - stone];
+            }
+        }
+
+        for (var j = dp.length - 1; j >= 0; j--) {
+            if (dp[j]) {
+                return sum - j * 2;
+            }
+        }
+
+        throw new ArithmeticException("lastStoneWeightII() has a logical error!");
+    }
+}
+```
+
+## JavaScript
+
+```javascript
+var lastStoneWeightII = function (stones) {
+  const sum = _.sum(stones)
+
+  const dp = Array(Math.floor(sum / 2) + 1).fill(false)
+  dp[0] = true
+
+  for (const stone of stones) {
+    const dc = [...dp]
+
+    for (let j = stone; j < dp.length; j++) {
+      dp[j] = dc[j] || dc[j - stone]
+    }
+  }
+
+  for (let j = dp.length - 1; j >= 0; j--) {
+    if (dp[j]) {
+      return sum - j * 2
+    }
+  }
+};
+```
+
+## Go
+
+```go
+func lastStoneWeightII(stones []int) int {
+    sum := 0
+    for _, stone := range stones {
+        sum += stone
+    }
+
+    dp := make([]bool, sum / 2 + 1)
+    dp[0] = true
+
+    for _, stone := range stones {
+        dc := slices.Clone(dp)
+
+        for j := stone; j < len(dp); j++ {
+            dp[j] = dc[j] || dc[j - stone]
+        }
+    }
+
+    for j := len(dp) - 1; j >= 0; j-- {
+        if dp[j] {
+            return sum - j * 2
+        }
+    }
+
+    return -1 // This line should be unreachable. It represents function has a logical error.
+}
+```
+
+## Ruby
+
+```ruby
+def last_stone_weight_ii(stones)
+  sum = stones.sum
+
+  dp = Array.new(sum / 2 + 1, false)
+  dp[0] = true
+
+  stones.each do |stone|
+    dc = dp.clone
+
+    (stone...dp.size).each do |j|
+      dp[j] = dc[j] || dc[j - stone]
+    end
+  end
+
+  (0...dp.size).reverse_each do |j|
+    return sum - j * 2 if dp[j]
+  end
+end
+```
+
+## Other languages
+
+```java
+// Welcome to create a PR to complete the code of this language, thanks!
+```
+
+## Intuition 2
 
 * This problem can be solved by brute force, that is, find all subsets of the array, see if the sum of each subset array is close to half of the sum of the complete array, and find the one that is closest. But when we see `stones.length <= 30`, we know that such a solution will definitely time out.
 * So we need to change our thinking. The question is equivalent to finding the minimum difference between the sums of the two arrays after splitting. If we find a subset array whose sum is closest to half of the sum of the complete array, then it is the subset array we want.
@@ -383,234 +593,9 @@ end
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-## Intuition 2
-
-In solution 1, the traversal order is **from right to left** which really matters.
-
-During the interview, you need to remember it. Is there any way to not worry about the traversal order?
-
-<details><summary>Click to view the answer</summary><p> As long as you copy the original `dp` and reference the value of the copy, you don't have to worry about the original `dp` value being modified. </p></details>
-
-## Complexity
-
-- Time complexity: `O(n * sum/2)`.
-- Space complexity: `O(n * sum/2)`.
-
-## Python
-
-```python
-class Solution:
-    def lastStoneWeightII(self, stones: List[int]) -> int:
-        sum_ = sum(stones)
-
-        dp = [False] * (sum_ // 2 + 1)
-        dp[0] = True
-
-        for stone in stones:
-            dc = dp.copy()
-
-            for j in range(stone, len(dp)):
-                dp[j] = dc[j] or dc[j - stone]
-
-        for i in range(len(dp) - 1, -1, -1):
-            if dp[i]:
-                return sum_ - i * 2
-```
-
-## C#
-
-```csharp
-public class Solution
-{
-    public int LastStoneWeightII(int[] stones)
-    {
-        int sum = stones.Sum();
-
-        var dp = new bool[sum / 2 + 1];
-        dp[0] = true;
-
-        foreach (int stone in stones)
-        {
-            var dc = (bool[]) dp.Clone();
-
-            for (var j = stone; j < dp.Length; j++)
-            {
-                dp[j] = dc[j] || dc[j - stone];
-            }
-        }
-
-        for (var j = dp.GetUpperBound(0); j >= 0; j--)
-        {
-            if (dp[j])
-            {
-                return sum - j * 2;
-            }
-        }
-
-        throw new ArithmeticException("lastStoneWeightII() has a logical error!");
-    }
-}
-```
-
-## C++
-
-```cpp
-class Solution {
-public:
-    int lastStoneWeightII(vector<int>& stones) {
-        auto sum = reduce(stones.begin(), stones.end());
-
-        auto dp = vector<bool>(sum / 2 + 1);
-        dp[0] = true;
-
-        for (auto stone : stones) {
-            auto dc = dp;
-
-            for (auto j = stone; j < dp.size(); j++) {
-                dp[j] = dc[j] || dc[j - stone];
-            }
-        }
-
-        for (auto i = dp.size() - 1; i >= 0; i--) {
-            if (dp[i]) {
-                return sum - i * 2;
-            }
-        }
-
-        throw logic_error("lastStoneWeightII() has a logical error!");
-    }
-};
-```
-
-## Java
-
-```java
-class Solution {
-    public int lastStoneWeightII(int[] stones) {
-        var sum = IntStream.of(stones).sum();
-
-        var dp = new boolean[sum / 2 + 1];
-        dp[0] = true;
-
-        for (var stone : stones) {
-            var dc = dp.clone();
-
-            for (var j = stone; j < dp.length; j++) {
-                dp[j] = dc[j] || dc[j - stone];
-            }
-        }
-
-        for (var j = dp.length - 1; j >= 0; j--) {
-            if (dp[j]) {
-                return sum - j * 2;
-            }
-        }
-
-        throw new ArithmeticException("lastStoneWeightII() has a logical error!");
-    }
-}
-```
-
-## JavaScript
-
-```javascript
-var lastStoneWeightII = function (stones) {
-  const sum = _.sum(stones)
-
-  const dp = Array(Math.floor(sum / 2) + 1).fill(false)
-  dp[0] = true
-
-  for (const stone of stones) {
-    const dc = [...dp]
-
-    for (let j = stone; j < dp.length; j++) {
-      dp[j] = dc[j] || dc[j - stone]
-    }
-  }
-
-  for (let j = dp.length - 1; j >= 0; j--) {
-    if (dp[j]) {
-      return sum - j * 2
-    }
-  }
-};
-```
-
-## Go
-
-```go
-func lastStoneWeightII(stones []int) int {
-    sum := 0
-    for _, stone := range stones {
-        sum += stone
-    }
-
-    dp := make([]bool, sum / 2 + 1)
-    dp[0] = true
-
-    for _, stone := range stones {
-        dc := slices.Clone(dp)
-
-        for j := stone; j < len(dp); j++ {
-            dp[j] = dc[j] || dc[j - stone]
-        }
-    }
-
-    for j := len(dp) - 1; j >= 0; j-- {
-        if dp[j] {
-            return sum - j * 2
-        }
-    }
-
-    return -1 // This line should be unreachable. It represents function has a logical error.
-}
-```
-
-## Ruby
-
-```ruby
-def last_stone_weight_ii(stones)
-  sum = stones.sum
-
-  dp = Array.new(sum / 2 + 1, false)
-  dp[0] = true
-
-  stones.each do |stone|
-    dc = dp.clone
-
-    (stone...dp.size).each do |j|
-      dp[j] = dc[j] || dc[j - stone]
-    end
-  end
-
-  (0...dp.size).reverse_each do |j|
-    return sum - j * 2 if dp[j]
-  end
-end
-```
-
-## Other languages
-
-```java
-// Welcome to create a PR to complete the code of this language, thanks!
-```
-
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [1049. Last Stone Weight II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/1049-last-stone-weight-ii) for a better experience!
+Visit original link: [1049. Last Stone Weight II - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/1049-last-stone-weight-ii) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 

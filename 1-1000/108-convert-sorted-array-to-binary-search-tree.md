@@ -1,8 +1,6 @@
 # 108. Convert Sorted Array to Binary Search Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions
 
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
-Visit original link: [108. Convert Sorted Array to Binary Search Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/108-convert-sorted-array-to-binary-search-tree) for a better experience!
+Visit original link: [108. Convert Sorted Array to Binary Search Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/108-convert-sorted-array-to-binary-search-tree) for a better experience!
 
 LeetCode link: [108. Convert Sorted Array to Binary Search Tree](https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree), difficulty: **Easy**.
 
@@ -10,9 +8,11 @@ LeetCode link: [108. Convert Sorted Array to Binary Search Tree](https://leetcod
 
 Given an integer array `nums` where the elements are sorted in **ascending order**, convert *it to a* **height-balanced** *binary search tree*.
 
+A `height-balanced binary tree` is a binary tree in which the depth of the two subtrees of every node never differs by more than one.
+
 ### [Example 1]
 
-![](../images/examples/108_1.jpg)
+![](../../images/examples/108_1.jpg)
 
 **Input**: `nums = [-10,-3,0,5,9]`
 
@@ -27,7 +27,7 @@ Given an integer array `nums` where the elements are sorted in **ascending order
 
 ### [Example 2]
 
-![](../images/examples/108_2.jpg)
+![](../../images/examples/108_2.jpg)
 
 **Input**: `nums = [1,3]`
 
@@ -46,12 +46,27 @@ Given an integer array `nums` where the elements are sorted in **ascending order
 
 ## Intuition
 
+- Intuitively, one might start by taking the middle element of the array—let’s call it `num` at index `mid_index`—and setting it as the root.
+- If we then try to set the element at `mid_index - 1` as the `root.left`, a problem arises: this design would cause the binary tree to extend infinitely to the left.
+- Similarly, on the right side, the tree would extend infinitely to the right.
+- This would result in an unbalanced tree. How can we maintain balance? See below.
 
+## Step-by-Step Solution
+
+The answer is: always use the `mid_index` of the current array as the `root`.
+- When considering the left side of the root, use the `mid_index` of the left subarray as `root.left`. This ensures that, at any given step, half the numbers are greater than the root and half are smaller.
+- Similarly, when considering the right side of the root, use the `mid_index` of the right subarray as `root.right`.
+- Achieving balance is simply a matter of selecting the middle element.
+
+This can be easily implemented using recursion.
 
 ## Complexity
 
-- Time complexity: `O(n)`.
-- Space complexity: `O(n)`.
+> - **Time Complexity**: `O(N)`. Traversed each node once.
+- **Space Complexity**: `O(log N)`. The space complexity of recursive calls is primarily determined by the maximum depth of the recursion stack (i.e., the maximum height (H) of the recursion tree). So for balanced tree, the space complexity is `O(log N)`.
+
+- Time complexity: `O(N)`.
+- Space complexity: `O(log N)`.
 
 ## Python
 
@@ -82,22 +97,9 @@ class Solution:
 // Welcome to create a PR to complete the code of this language, thanks!
 ```
 
-> 🚀 **Level Up Your Developer Identity**
->
-> While mastering algorithms is key, showcasing your talent is what gets you hired.
->
-> We recommend [**is.bio**](https://is.bio) — the ultimate all-in-one personal branding platform for programmers.
->
-> **The All-In-One Career Powerhouse:**
-> - 📄 **Resume, Portfolio & Blog:** Integrate your skills, GitHub projects, and writing into one stunning site.
-> - 🌐 **Custom Domain:** Bind your own personal domain.
-> - ✨ **Premium Subdomains:** Stand out with elite tech handle like `name.is.bio`.
->
-> [**Build Your Programmer Brand at is.bio →**](https://is.bio)
-
 ---
 
-Visit original link: [108. Convert Sorted Array to Binary Search Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://owner.dev/leetcode/108-convert-sorted-array-to-binary-search-tree) for a better experience!
+Visit original link: [108. Convert Sorted Array to Binary Search Tree - LeetCode Python/Java/C++/JS/C#/Go/Ruby Solutions](https://that.dev/leetcode/108-convert-sorted-array-to-binary-search-tree) for a better experience!
 
-GitHub repository: [leetcode-python-java](https://github.com/leetcode-python-java/leetcode-python-java).
+GitHub repository: [leetcode-problems](https://github.com/thatdotdev/leetcode-problems).
 
